@@ -26,8 +26,8 @@ export function OurStoryPage() {
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <div className="aspect-[4/5] overflow-hidden bg-[#E9DFD3]">
           <img
-            src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg"
-            alt="Al Fajr Scents luxury box craftsmanship"
+            src="/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png"
+            alt="Al Fajr Scents Silver Coast 50ml Eau de Parfum and gilded calligraphy presentation box"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
           />

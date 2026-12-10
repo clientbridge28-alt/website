@@ -15,7 +15,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col rounded-2xl bg-white p-3 border border-[#10100E]/8 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgba(16,16,14,0.08)]">
-      <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-[#F6F3EE]">
+      <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F6F3EE]">
         <Link to={`/products/${product.slug}`} className="block h-full w-full">
           {primaryImage ? (
             <img

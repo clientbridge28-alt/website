@@ -46,10 +46,10 @@ export function DiscoverPage() {
   }, []);
 
   const recommendations = products.filter((p) => {
-    if (mood === 'oceanic') return ['blu-mare', 'blu-sea'].includes(p.slug);
-    if (mood === 'emerald') return ['silver-coast', 'qamrah', 'golden-drop'].includes(p.slug);
-    if (mood === 'woody') return ['shadow-x', 'midnight-aura', 'gentlemen'].includes(p.slug);
-    if (mood === 'floral') return ['rose-whisper', 'silver-coast'].includes(p.slug);
+    if (mood === 'oceanic') return ['blu-mare', 'blu-sea', 'pure-sport'].includes(p.slug);
+    if (mood === 'emerald') return ['silver-coast', 'qamrah', 'golden-drop', 'pure-aura', 'red-signature'].includes(p.slug);
+    if (mood === 'woody') return ['shadow-x', 'midnight-aura', 'gentlemen', 'oud-x'].includes(p.slug);
+    if (mood === 'floral') return ['rose-whisper', 'sabaya-rose', 'silver-coast'].includes(p.slug);
     return occasion === 'evening' ? p.is_featured === 1 : true;
   });
 

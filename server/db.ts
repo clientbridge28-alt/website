@@ -306,6 +306,23 @@ function seedInitialData(): void {
     const getCatId = (slug: string) =>
       (db.prepare('SELECT id FROM categories WHERE slug = ?').get(slug) as { id: number } | undefined)?.id ?? null;
 
+    const STUDIO = {
+      oudX: '/assets/aistudio/file_00000000307082108e71a487e4db7677_5f054d2e.png',
+      sabayaRose: '/assets/aistudio/file_00000000a94882118e354a33ea9b628e_5517a4f5.png',
+      bluMare: '/assets/aistudio/file_00000000d68882078ffccefdb257fe13_3b317760.png',
+      roseWhisper: '/assets/aistudio/file_00000000865c81f497b56283cde25fd2_d2b18716.png',
+      pureSport: '/assets/aistudio/file_00000000715881f4a9a449ad9b631bbd_03324422.png',
+      midnightAura: '/assets/aistudio/file_00000000247c81f4894052c22c49c7b6_e640305c.png',
+      silverCoast: '/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png',
+      goldenDrop: '/assets/aistudio/file_00000000db848243a6fd32cc298e31bf_7d13fdd1.png',
+      gentlemen: '/assets/aistudio/file_00000000d73081f48dd197080dc56929_d23c538b.png',
+      pureAura: '/assets/aistudio/file_00000000a1748207be0abcc85842f054_716c0396.png',
+      shadowX: '/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png',
+      redSignature: '/assets/aistudio/file_00000000b9f08211a3b218736bb98cd4_8567d270.png',
+      bluSea: '/assets/aistudio/file_000000008488821189f09df64c141bbb_0c41321f.png',
+      qamrah: '/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png',
+    };
+
     const productsSeed = [
       {
         category_id: getCatId('oceanic-fresh'),
@@ -324,7 +341,7 @@ function seedInitialData(): void {
         longevity_claim: '6–8 hours (Provisional — update after wear-test)',
         accent_color: '#173A55',
         description:
-          'Inspired by the open Mediterranean horizon at dawn. Blu Mare balances crisp citrus brightness with clean coastal minerality in a frosted sapphire 50ml flacon.',
+          'Inspired by the open Mediterranean horizon at dawn. Blu Mare balances crisp citrus brightness with clean coastal minerality in a matte sapphire 50ml flacon.',
         story:
           'Crafted for bright daytime wear in warm Pakistani summers, Blu Mare opens with luminous zest before settling into sunlit stone and sea air.',
         seo_title: 'Blu Mare Eau de Parfum 50ml | Al Fajr Scents',
@@ -333,9 +350,9 @@ function seedInitialData(): void {
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.28_AM_a80b65ec.jpeg',
-            alt: 'Al Fajr Scents Blu Mare Eau de Parfum 50ml blue frosted bottle poolside overlooking coastal yachts',
-            shot_type: 'lifestyle',
+            url: STUDIO.bluMare,
+            alt: 'Al Fajr Scents Blu Mare Eau de Parfum 50ml sapphire bottle inside gilded black calligraphy box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
         ],
@@ -357,7 +374,7 @@ function seedInitialData(): void {
         longevity_claim: '7–9 hours (Provisional — update after wear-test)',
         accent_color: '#0F3A42',
         description:
-          'Presented in the signature matte black Al Fajr Scents crest box, Blu Sea is a deeper, metallic-capped marine composition distinct from Blu Mare.',
+          'Presented in the signature matte black Al Fajr Scents crest box, Blu Sea is a deeper, silver-capped emerald marine composition distinct from Blu Mare.',
         story:
           'Where Blu Mare captures sunlit coastal air, Blu Sea descends into cooler, deeper currents—balanced by aromatic herbs and structured cedar.',
         seo_title: 'Blu Sea Eau de Parfum 50ml | Al Fajr Scents',
@@ -366,14 +383,20 @@ function seedInitialData(): void {
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM_0f42fbb6.jpeg',
-            alt: 'Al Fajr Scents Blu Sea Eau de Parfum 50ml bottle inside black calligraphy presentation box',
-            shot_type: 'packaging',
+            url: STUDIO.bluSea,
+            alt: 'Al Fajr Scents Blu Sea Eau de Parfum 50ml bottle inside gold-embossed black presentation box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
           {
+            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM_0f42fbb6.jpeg',
+            alt: 'Al Fajr Scents Blu Sea 50ml authentic physical unboxing view',
+            shot_type: 'packaging',
+            is_primary: 0,
+          },
+          {
             url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM__1__1e3c7d3d.jpeg',
-            alt: 'Al Fajr Scents Blu Sea 50ml Eau de Parfum full packaging view',
+            alt: 'Al Fajr Scents Blu Sea 50ml physical presentation box view',
             shot_type: 'packaging',
             is_primary: 0,
           },
@@ -405,16 +428,10 @@ function seedInitialData(): void {
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg',
-            alt: 'Al Fajr Scents Silver Coast Eau de Parfum 50ml emerald and amber bottle on wet stone beside mountain waterfall',
-            shot_type: 'lifestyle',
+            url: STUDIO.silverCoast,
+            alt: 'Al Fajr Scents Silver Coast Eau de Parfum 50ml emerald and amber bottle in gilded black box',
+            shot_type: 'packshot',
             is_primary: 1,
-          },
-          {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM_1cb3d924.jpeg',
-            alt: 'Al Fajr Scents Silver Coast 50ml Eau de Parfum bottle on yacht deck at golden sunset',
-            shot_type: 'lifestyle',
-            is_primary: 0,
           },
         ],
       },
@@ -422,7 +439,7 @@ function seedInitialData(): void {
         category_id: getCatId('woody-smoky'),
         name: 'Shadow X',
         slug: 'shadow-x',
-        subtitle: 'Smoked bronze oud & dark incense warmth',
+        subtitle: 'Smoked obsidian oud & dark incense warmth',
         concentration: 'Eau de Parfum',
         size_ml: 50,
         price_pkr: 7800,
@@ -435,18 +452,18 @@ function seedInitialData(): void {
         longevity_claim: '10+ hours (Provisional — update after wear-test)',
         accent_color: '#4A2F1B',
         description:
-          'Deep, atmospheric, and magnetic. Shadow X pairs smoked woods and dark amber resins inside a warm bronze-frosted flacon with an obsidian dome cap.',
+          'Deep, atmospheric, and magnetic. Shadow X pairs smoked woods and dark amber resins inside a matte obsidian flacon with a polished black dome cap.',
         story:
           'Built for evening occasions, formal wear, and cooler nights—Shadow X leaves an unmistakable, composed trail without overpowering the room.',
         seo_title: 'Shadow X Eau de Parfum 50ml | Al Fajr Scents',
         seo_description:
-          'Shop Shadow X 50ml Eau de Parfum by Al Fajr Scents. Smoked bronze woods and dark amber in Pakistan.',
+          'Shop Shadow X 50ml Eau de Parfum by Al Fajr Scents. Smoked obsidian woods and dark amber in Pakistan.',
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg',
-            alt: 'Al Fajr Scents Shadow X Eau de Parfum 50ml smoky bronze bottle beside oud wood and brass lantern',
-            shot_type: 'lifestyle',
+            url: STUDIO.shadowX,
+            alt: 'Al Fajr Scents Shadow Eau de Parfum 50ml matte obsidian bottle inside gilded black presentation box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
         ],
@@ -477,16 +494,10 @@ function seedInitialData(): void {
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__2__289636cd.jpeg',
-            alt: 'Al Fajr Scents Midnight Aura Eau de Parfum 50ml matte black bottle on dark marble with oud and amber resin',
-            shot_type: 'lifestyle',
-            is_primary: 1,
-          },
-          {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.33_AM_b00b9d5e.jpeg',
-            alt: 'Al Fajr Scents Midnight Aura Eau de Parfum 50ml studio packshot on clean white background',
+            url: STUDIO.midnightAura,
+            alt: 'Al Fajr Scents Midnight Aura Eau de Parfum 50ml matte charcoal bottle inside black box on dark marble',
             shot_type: 'packshot',
-            is_primary: 0,
+            is_primary: 1,
           },
         ],
       },
@@ -507,7 +518,7 @@ function seedInitialData(): void {
         longevity_claim: '8+ hours (Provisional — update after wear-test)',
         accent_color: '#182B49',
         description:
-          'Sapphire frosted glass meets timeless Damascus rose. Rose Whisper arrives in the signature illuminated black Al Fajr presentation case with gold Arabic calligraphy.',
+          'Sapphire frosted glass meets timeless Damascus rose. Rose Whisper arrives in the signature black Al Fajr presentation case with gold Arabic calligraphy.',
         story:
           'Neither overly sweet nor powdery—Rose Whisper captures cool midnight petals warmed by golden saffron and smooth sandalwood.',
         seo_title: 'Rose Whisper Eau de Parfum 50ml | Al Fajr Scents',
@@ -516,26 +527,20 @@ function seedInitialData(): void {
         is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM_c6d54422.jpeg',
-            alt: 'Al Fajr Scents Rose Whisper Eau de Parfum 50ml frosted blue bottle beside midnight roses and crystal decanters',
-            shot_type: 'lifestyle',
+            url: STUDIO.roseWhisper,
+            alt: 'Al Fajr Scents Rose Whisper Eau de Parfum 50ml frosted ice-blue bottle inside Al Fajr box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.25_AM_2247997b.jpeg',
-            alt: 'Rose Whisper 50ml inside spotlighted Al Fajr Scents luxury presentation box with Arabic calligraphy',
-            shot_type: 'packaging',
-            is_primary: 0,
-          },
-          {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg',
-            alt: 'Rose Whisper 50ml presentation box on engraved brass tray with warm lantern lighting',
+            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM__2__3323ec31.jpeg',
+            alt: 'Authentic physical packaging photograph of Rose Whisper 50ml Eau de Parfum',
             shot_type: 'packaging',
             is_primary: 0,
           },
           {
             url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM__1__54b82fa8.jpeg',
-            alt: 'Authentic physical packaging photograph of Rose Whisper 50ml Eau de Parfum',
+            alt: 'Authentic unboxing detail photograph of Rose Whisper 50ml Eau de Parfum',
             shot_type: 'detail',
             is_primary: 0,
           },
@@ -564,12 +569,12 @@ function seedInitialData(): void {
         seo_title: 'Qamrah Eau de Parfum 50ml | Al Fajr Scents',
         seo_description:
           'Shop Qamrah 50ml Eau de Parfum by Al Fajr Scents. Spiced golden amber luxury fragrance in Pakistan.',
-        is_featured: 0,
+        is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM__1__5d91781b.jpeg',
-            alt: 'Al Fajr Scents Qamrah Eau de Parfum 50ml bottle with gold dome cap on marble beside Al Fajr box',
-            shot_type: 'lifestyle',
+            url: STUDIO.qamrah,
+            alt: 'Al Fajr Scents Qamrah Eau de Parfum 50ml emerald-amber bottle with gold dome cap inside box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
         ],
@@ -578,7 +583,7 @@ function seedInitialData(): void {
         category_id: getCatId('woody-smoky'),
         name: 'Gentlemen',
         slug: 'gentlemen',
-        subtitle: 'Tailored matte noir, leather & vetiver',
+        subtitle: 'Tailored frosted olive, leather & vetiver',
         concentration: 'Eau de Parfum',
         size_ml: 50,
         price_pkr: 7200,
@@ -591,18 +596,18 @@ function seedInitialData(): void {
         longevity_claim: '8–10 hours (Provisional — update after wear-test)',
         accent_color: '#231C18',
         description:
-          'Sharp tailoring in a matte obsidian vessel. Gentlemen balances aromatic spice and dry vetiver over supple dark leather.',
+          'Sharp tailoring in a frosted olive-gold vessel. Gentlemen balances aromatic spice and dry vetiver over supple dark leather.',
         story:
           'Composed for boardrooms, black-tie evenings, and composed daily discipline.',
         seo_title: 'Gentlemen Eau de Parfum 50ml | Al Fajr Scents',
         seo_description:
           'Shop Gentlemen 50ml Eau de Parfum by Al Fajr Scents. Tailored woody leather fragrance in Pakistan.',
-        is_featured: 0,
+        is_featured: 1,
         images: [
           {
-            url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM_30097205.jpeg',
-            alt: 'Al Fajr Scents Gentlemen Eau de Parfum 50ml matte black bottle on obsidian plinth',
-            shot_type: 'lifestyle',
+            url: STUDIO.gentlemen,
+            alt: 'Al Fajr Scents Gentlemen Eau de Parfum 50ml frosted olive bottle inside black presentation box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
         ],
@@ -624,18 +629,189 @@ function seedInitialData(): void {
         longevity_claim: '9+ hours (Provisional — update after wear-test)',
         accent_color: '#6E471C',
         description:
-          'Captured in an amber-tinted bottle inside the authentic Al Fajr Scents gold-calligraphy gift box, Golden Drop radiates warm resinous luxury.',
+          'Captured in a matte bronze-amber bottle inside the authentic Al Fajr Scents gold-calligraphy gift box, Golden Drop radiates warm resinous luxury.',
         story:
           'An opulent amber signature crafted for gifting and evening wear across every season.',
         seo_title: 'Golden Drop Eau de Parfum 50ml | Al Fajr Scents',
         seo_description:
           'Shop Golden Drop 50ml Eau de Parfum in authentic Al Fajr Scents presentation box across Pakistan.',
-        is_featured: 0,
+        is_featured: 1,
         images: [
           {
+            url: STUDIO.goldenDrop,
+            alt: 'Al Fajr Scents Golden Drop 50ml Eau de Parfum bottle inside black box on marble',
+            shot_type: 'packshot',
+            is_primary: 1,
+          },
+          {
             url: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM__3__d4b25bf0.jpeg',
-            alt: 'Al Fajr Scents Golden Drop 50ml Eau de Parfum inside authentic black presentation box',
+            alt: 'Authentic physical packaging photograph of Golden Drop 50ml Eau de Parfum',
             shot_type: 'packaging',
+            is_primary: 0,
+          },
+        ],
+      },
+      {
+        category_id: getCatId('woody-smoky'),
+        name: 'Oud X',
+        slug: 'oud-x',
+        subtitle: 'Crisp blue sapphire woods & smoked oud clarity',
+        concentration: 'Eau de Parfum',
+        size_ml: 50,
+        price_pkr: 7900,
+        stock_quantity: 14,
+        fragrance_family: 'Modern Woody Oud',
+        scent_profile: 'Crisp, Woody, Aristocratic',
+        top_notes: 'Blue Cypress, Elemi, Cool Bergamot (Provisional)',
+        heart_notes: 'Aged Agarwood, Kashmiri Saffron, Cedar Leaf (Provisional)',
+        base_notes: 'White Oud, Cashmere Musk, Dark Amber (Provisional)',
+        longevity_claim: '9–11 hours (Provisional — update after wear-test)',
+        accent_color: '#1D4F91',
+        description:
+          'A contemporary balance of cool marine brightness and refined oud wood inside a frosted sapphire 50ml bottle with a black dome cap.',
+        story:
+          'Created for wearers who want the prestige of traditional oud without heavy sweetness—wearable day through night.',
+        seo_title: 'Oud X Eau de Parfum 50ml | Al Fajr Scents',
+        seo_description:
+          'Shop Oud X 50ml Eau de Parfum by Al Fajr Scents. Modern sapphire agarwood fragrance in Pakistan.',
+        is_featured: 1,
+        images: [
+          {
+            url: STUDIO.oudX,
+            alt: 'Al Fajr Scents Oud X Eau de Parfum 50ml frosted blue bottle inside presentation box',
+            shot_type: 'packshot',
+            is_primary: 1,
+          },
+        ],
+      },
+      {
+        category_id: getCatId('floral-velvet'),
+        name: 'Sabaya Rose',
+        slug: 'sabaya-rose',
+        subtitle: 'Royal cobalt rose petals & golden citrus musk',
+        concentration: 'Eau de Parfum',
+        size_ml: 50,
+        price_pkr: 7100,
+        stock_quantity: 16,
+        fragrance_family: 'Luminous Floral Musk',
+        scent_profile: 'Radiant, Floral, Poised',
+        top_notes: 'Pink Grapefruit, White Peach, Bergamot (Provisional)',
+        heart_notes: 'Taif Rose, Velvet Magnolia, Lily of the Valley (Provisional)',
+        base_notes: 'Silk Musk, Sandalwood, Pale Amber (Provisional)',
+        longevity_claim: '8+ hours (Provisional — update after wear-test)',
+        accent_color: '#2A3380',
+        description:
+          'Set in a deep royal-cobalt frosted flacon, Sabaya Rose pairs luminous Taif rose petals with soft powdery musk and bright citrus lift.',
+        story:
+          'Composed as an elevated daily floral signature that transitions gracefully from sunlit afternoons to evening dinners.',
+        seo_title: 'Sabaya Rose Eau de Parfum 50ml | Al Fajr Scents',
+        seo_description:
+          'Shop Sabaya Rose 50ml Eau de Parfum by Al Fajr Scents across Pakistan.',
+        is_featured: 1,
+        images: [
+          {
+            url: STUDIO.sabayaRose,
+            alt: 'Al Fajr Scents Sabaya Rose Eau de Parfum 50ml cobalt bottle inside black presentation box',
+            shot_type: 'packshot',
+            is_primary: 1,
+          },
+        ],
+      },
+      {
+        category_id: getCatId('oceanic-fresh'),
+        name: 'Pure Sport',
+        slug: 'pure-sport',
+        subtitle: 'Kinetic frosted sage citrus, mint & clean woods',
+        concentration: 'Eau de Parfum',
+        size_ml: 50,
+        price_pkr: 6600,
+        stock_quantity: 19,
+        fragrance_family: 'Aromatic Citrus Sport',
+        scent_profile: 'Energetic, Crisp, Clean',
+        top_notes: 'Mandarin Zest, Crushed Mint, Aldehydes (Provisional)',
+        heart_notes: 'White Pepper, Neroli, Aquatic Sage (Provisional)',
+        base_notes: 'Cedarwood, Tonka Bean, Clean Vetiver (Provisional)',
+        longevity_claim: '7–9 hours (Provisional — update after wear-test)',
+        accent_color: '#4F5A36',
+        description:
+          'Encased in a brushed sage-metallic 50ml flacon, Pure Sport brings invigorating citrus clarity and clean cedar energy to active daily wear.',
+        story:
+          'Formulated for warm weather endurance, gym-to-office transitions, and fresh daytime confidence.',
+        seo_title: 'Pure Sport Eau de Parfum 50ml | Al Fajr Scents',
+        seo_description:
+          'Shop Pure Sport 50ml Eau de Parfum by Al Fajr Scents in Pakistan.',
+        is_featured: 1,
+        images: [
+          {
+            url: STUDIO.pureSport,
+            alt: 'Al Fajr Scents Pure Sport Eau de Parfum 50ml sage bottle inside gilded presentation box',
+            shot_type: 'packshot',
+            is_primary: 1,
+          },
+        ],
+      },
+      {
+        category_id: getCatId('amber-spiced'),
+        name: 'Pure Aura',
+        slug: 'pure-aura',
+        subtitle: 'Golden amber prism topped with polished brass dome',
+        concentration: 'Eau de Parfum',
+        size_ml: 50,
+        price_pkr: 7400,
+        stock_quantity: 15,
+        fragrance_family: 'Warm Amber Musk',
+        scent_profile: 'Luminous, Warm, Intimate',
+        top_notes: 'Golden Pear, Cardamom Pod, White Bergamot (Provisional)',
+        heart_notes: 'Orange Blossom, Ambergris, Velvet Cashmeran (Provisional)',
+        base_notes: 'Benzoin Tears, Creamy Sandalwood, Musk (Provisional)',
+        longevity_claim: '8–10 hours (Provisional — update after wear-test)',
+        accent_color: '#9A6B21',
+        description:
+          'Glowing from cool teal light into molten amber glass, Pure Aura radiates warm cardamom, orange blossom, and silky benzoin resin.',
+        story:
+          'Crafted to mirror first light at dawn—quietly radiant, inviting, and effortlessly enduring.',
+        seo_title: 'Pure Aura Eau de Parfum 50ml | Al Fajr Scents',
+        seo_description:
+          'Shop Pure Aura 50ml Eau de Parfum by Al Fajr Scents in luxury gift box across Pakistan.',
+        is_featured: 1,
+        images: [
+          {
+            url: STUDIO.pureAura,
+            alt: 'Al Fajr Scents Pure Aura Eau de Parfum 50ml golden amber glass bottle with gold cap inside box',
+            shot_type: 'packshot',
+            is_primary: 1,
+          },
+        ],
+      },
+      {
+        category_id: getCatId('amber-spiced'),
+        name: 'Red Signature',
+        slug: 'red-signature',
+        subtitle: 'Emerald-spiced saffron, blood orange & golden woods',
+        concentration: 'Eau de Parfum',
+        size_ml: 50,
+        price_pkr: 7700,
+        stock_quantity: 13,
+        fragrance_family: 'Spiced Citrus Amber',
+        scent_profile: 'Bold, Regal, Expressive',
+        top_notes: 'Blood Orange, Kashmiri Saffron, Crushed Pink Pepper (Provisional)',
+        heart_notes: 'Amberwood, Spiced Jasmine, Fir Balsam (Provisional)',
+        base_notes: 'Cedar Resin, Burnt Sugar Accord, Oakmoss (Provisional)',
+        longevity_claim: '9–11 hours (Provisional — update after wear-test)',
+        accent_color: '#8B261D',
+        description:
+          'Radiant emerald-to-sunset glass crowned with a mirrored gold dome, Red Signature makes a commanding entrance with spiced saffron and warm amberwood.',
+        story:
+          'Designed for milestone celebrations, formal evenings, and unmistakable signature projection.',
+        seo_title: 'Red Signature Eau de Parfum 50ml | Al Fajr Scents',
+        seo_description:
+          'Shop Red Signature 50ml Eau de Parfum by Al Fajr Scents across Pakistan.',
+        is_featured: 1,
+        images: [
+          {
+            url: STUDIO.redSignature,
+            alt: 'Al Fajr Scents Red Signature Eau de Parfum 50ml emerald-gold bottle with gold cap inside box',
+            shot_type: 'packshot',
             is_primary: 1,
           },
         ],
@@ -698,7 +874,7 @@ function seedInitialData(): void {
         read_time: '4 min read',
         excerpt: 'A calm, structured method for matching fragrance families to climate, personal wardrobe, and skin chemistry.',
         content: `Selecting a signature fragrance begins with understanding how scent evolves over hours rather than seconds. The opening spray reveals bright top notes—citrus, salt, or cardamom—that lift within twenty minutes to reveal the fragrance heart.\n\nIn Pakistan's varied climate, crisp oceanic and green-amber creations like Blu Mare and Silver Coast perform effortlessly through warm afternoons, while deeper woody-resinous compositions such as Shadow X and Midnight Aura project refined presence into evening gatherings.\n\nWear any candidate across a full day before deciding. Notice how it settles on fabric and skin six hours later—that enduring base is your true signature.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg',
+        cover_image: '/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png',
         related_product_slug: 'silver-coast',
       },
       {
@@ -708,7 +884,7 @@ function seedInitialData(): void {
         read_time: '5 min read',
         excerpt: 'Why fine perfumery unfolds in three acts, from first impression to the final lingering trail.',
         content: `Every Eau de Parfum is composed like a three-act narrative. Top notes—light molecules such as bergamot, sea salt, or pink pepper—form the opening greeting and evaporate cleanly within 15 to 45 minutes.\n\nHeart notes emerge as the warmth of skin develops the blend: Damascus rose, sage, vetiver, and aromatic spices define the character of the perfume for the next three to five hours.\n\nFinally, base notes of oud wood, amber resin, sandalwood, and clean musk anchor the composition, creating a lasting foundation that lingers quietly on pulse points and collars.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg',
+        cover_image: '/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png',
         related_product_slug: 'shadow-x',
       },
       {
@@ -718,7 +894,7 @@ function seedInitialData(): void {
         read_time: '3 min read',
         excerpt: 'Practical techniques for hydration, pulse-point application, and proper bottle storage away from heat.',
         content: `Fragrance evaporates rapidly from dry skin. Applying an unscented moisturizer before spraying Eau de Parfum creates a lipid barrier that slows evaporation and preserves delicate heart notes.\n\nFocus on warm pulse points—wrists, collarbones, and behind the ears—without rubbing wrists together, which crushes top-note structure. A single mist over natural-fiber clothing also extends longevity significantly.\n\nEqually important is storage: keep your Al Fajr flacon in its presentation box or a cool, shaded drawer away from direct sunlight and bathroom humidity.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg',
+        cover_image: '/assets/aistudio/file_00000000865c81f497b56283cde25fd2_d2b18716.png',
         related_product_slug: 'rose-whisper',
       },
       {
@@ -727,8 +903,8 @@ function seedInitialData(): void {
         category: 'Olfactory Families',
         read_time: '5 min read',
         excerpt: 'Comparing crisp marine compositions, tailored dark woods, and luminous spiced ambers.',
-        content: `Understanding the three core pillars of modern niche perfumery simplifies every fragrance wardrobe:\n\n1. Fresh & Oceanic (Blu Mare, Blu Sea): Built on citrus rind, marine minerality, and crisp botanicals for effortless daytime clarity.\n\n2. Woody & Smoky (Shadow X, Midnight Aura, Gentlemen): Anchored by cedar, vetiver, leather, and oud smoke for structured evening poise.\n\n3. Amber & Spiced (Silver Coast, Qamrah, Golden Drop): Rich with golden resins, warm cardamom, and smooth sandalwood that bridge heritage warmth with contemporary minimalism.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM__1__5d91781b.jpeg',
+        content: `Understanding the three core pillars of modern niche perfumery simplifies every fragrance wardrobe:\n\n1. Fresh & Oceanic (Blu Mare, Blu Sea, Pure Sport): Built on citrus rind, marine minerality, and crisp botanicals for effortless daytime clarity.\n\n2. Woody & Smoky (Shadow X, Midnight Aura, Gentlemen, Oud X): Anchored by cedar, vetiver, leather, and oud smoke for structured evening poise.\n\n3. Amber & Spiced (Silver Coast, Qamrah, Golden Drop, Pure Aura, Red Signature): Rich with golden resins, warm cardamom, and smooth sandalwood that bridge heritage warmth with contemporary minimalism.`,
+        cover_image: '/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png',
         related_product_slug: 'qamrah',
       },
       {
@@ -738,7 +914,7 @@ function seedInitialData(): void {
         read_time: '4 min read',
         excerpt: 'Combining two complementary Eau de Parfums to create a personal olfactory signature.',
         content: `Scent layering pairs a grounding base fragrance with a brighter top fragrance so their trails intersect without clashing. Always spray the heavier, deeper scent first—such as Midnight Aura or Shadow X—and allow it to settle for two minutes before misting a lighter aquatic or floral accent above it.\n\nRecommended Al Fajr Pairings:\n• Midnight Aura + Rose Whisper: Velvety dark smoke softened by cool sapphire rose.\n• Shadow X + Silver Coast: Resinous oud lifted by emerald citrus and golden warmth.\n• Golden Drop + Blu Mare: Crisp coastal salt grounded by warm honeyed amber.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__2__289636cd.jpeg',
+        cover_image: '/assets/aistudio/file_00000000247c81f4894052c22c49c7b6_e640305c.png',
         related_product_slug: 'midnight-aura',
       },
       {
@@ -747,8 +923,8 @@ function seedInitialData(): void {
         category: 'Wardrobe Curation',
         read_time: '4 min read',
         excerpt: 'From daytime office clarity and coastal travel to formal weddings and evening gifting.',
-        content: `Just as fabrics shift between linen afternoons and tailored wool evenings, a curated perfume shelf adapts to setting and season.\n\nFor daily work and sunlit travel, Blu Mare and Silver Coast deliver clean radiance without crowding shared spaces. For formal meetings and evening dinners, Gentlemen offers crisp leather-vetiver discipline. For weddings, Eid celebrations, and memorable gifting, Rose Whisper, Qamrah, and Shadow X arrive ready in gilded Al Fajr presentation cases.`,
-        cover_image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM_30097205.jpeg',
+        content: `Just as fabrics shift between linen afternoons and tailored wool evenings, a curated perfume shelf adapts to setting and season.\n\nFor daily work and sunlit travel, Blu Mare, Pure Sport, and Silver Coast deliver clean radiance without crowding shared spaces. For formal meetings and evening dinners, Gentlemen and Oud X offer crisp discipline. For weddings, Eid celebrations, and memorable gifting, Rose Whisper, Sabaya Rose, Qamrah, and Red Signature arrive ready in gilded Al Fajr presentation cases.`,
+        cover_image: '/assets/aistudio/file_00000000d73081f48dd197080dc56929_d23c538b.png',
         related_product_slug: 'gentlemen',
       },
     ];
@@ -761,4 +937,275 @@ function seedInitialData(): void {
       insertArt.run(a.title, a.slug, a.category, a.read_time, a.excerpt, a.content, a.cover_image, a.related_product_slug);
     }
   }
+
+  // Idempotent migration: upgrade any existing DB away from AI-rendered images to the 14 studio product-in-box photos and ensure all 14 products exist
+  syncStudioCatalogMedia();
+}
+
+function syncStudioCatalogMedia(): void {
+  const getCatId = (slug: string) =>
+    (db.prepare('SELECT id FROM categories WHERE slug = ?').get(slug) as { id: number } | undefined)?.id ?? null;
+
+  const studioPrimaryBySlug: Record<string, { url: string; alt: string }> = {
+    'blu-mare': {
+      url: '/assets/aistudio/file_00000000d68882078ffccefdb257fe13_3b317760.png',
+      alt: 'Al Fajr Scents Blu Mare Eau de Parfum 50ml sapphire bottle inside gilded black calligraphy box',
+    },
+    'blu-sea': {
+      url: '/assets/aistudio/file_000000008488821189f09df64c141bbb_0c41321f.png',
+      alt: 'Al Fajr Scents Blu Sea Eau de Parfum 50ml bottle inside gold-embossed black presentation box',
+    },
+    'silver-coast': {
+      url: '/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png',
+      alt: 'Al Fajr Scents Silver Coast Eau de Parfum 50ml emerald and amber bottle in gilded black box',
+    },
+    'shadow-x': {
+      url: '/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png',
+      alt: 'Al Fajr Scents Shadow Eau de Parfum 50ml matte obsidian bottle inside gilded black presentation box',
+    },
+    'midnight-aura': {
+      url: '/assets/aistudio/file_00000000247c81f4894052c22c49c7b6_e640305c.png',
+      alt: 'Al Fajr Scents Midnight Aura Eau de Parfum 50ml matte charcoal bottle inside black box on dark marble',
+    },
+    'rose-whisper': {
+      url: '/assets/aistudio/file_00000000865c81f497b56283cde25fd2_d2b18716.png',
+      alt: 'Al Fajr Scents Rose Whisper Eau de Parfum 50ml frosted ice-blue bottle inside Al Fajr box',
+    },
+    qamrah: {
+      url: '/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png',
+      alt: 'Al Fajr Scents Qamrah Eau de Parfum 50ml emerald-amber bottle with gold dome cap inside box',
+    },
+    gentlemen: {
+      url: '/assets/aistudio/file_00000000d73081f48dd197080dc56929_d23c538b.png',
+      alt: 'Al Fajr Scents Gentlemen Eau de Parfum 50ml frosted olive bottle inside black presentation box',
+    },
+    'golden-drop': {
+      url: '/assets/aistudio/file_00000000db848243a6fd32cc298e31bf_7d13fdd1.png',
+      alt: 'Al Fajr Scents Golden Drop 50ml Eau de Parfum bottle inside black box on marble',
+    },
+  };
+
+  const aiLegacyUrls = new Set([
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.28_AM_a80b65ec.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM_1cb3d924.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__2__289636cd.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.33_AM_b00b9d5e.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM_c6d54422.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.25_AM_2247997b.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM__1__5d91781b.jpeg',
+    '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM_30097205.jpeg',
+  ]);
+
+  const additionalProducts = [
+    {
+      category_id: getCatId('woody-smoky'),
+      name: 'Oud X',
+      slug: 'oud-x',
+      subtitle: 'Crisp blue sapphire woods & smoked oud clarity',
+      price_pkr: 7900,
+      stock_quantity: 14,
+      fragrance_family: 'Modern Woody Oud',
+      scent_profile: 'Crisp, Woody, Aristocratic',
+      top_notes: 'Blue Cypress, Elemi, Cool Bergamot (Provisional)',
+      heart_notes: 'Aged Agarwood, Kashmiri Saffron, Cedar Leaf (Provisional)',
+      base_notes: 'White Oud, Cashmere Musk, Dark Amber (Provisional)',
+      longevity_claim: '9–11 hours (Provisional — update after wear-test)',
+      accent_color: '#1D4F91',
+      description:
+        'A contemporary balance of cool marine brightness and refined oud wood inside a frosted sapphire 50ml bottle with a black dome cap.',
+      story:
+        'Created for wearers who want the prestige of traditional oud without heavy sweetness—wearable day through night.',
+      image_url: '/assets/aistudio/file_00000000307082108e71a487e4db7677_5f054d2e.png',
+      alt_text: 'Al Fajr Scents Oud X Eau de Parfum 50ml frosted blue bottle inside presentation box',
+    },
+    {
+      category_id: getCatId('floral-velvet'),
+      name: 'Sabaya Rose',
+      slug: 'sabaya-rose',
+      subtitle: 'Royal cobalt rose petals & golden citrus musk',
+      price_pkr: 7100,
+      stock_quantity: 16,
+      fragrance_family: 'Luminous Floral Musk',
+      scent_profile: 'Radiant, Floral, Poised',
+      top_notes: 'Pink Grapefruit, White Peach, Bergamot (Provisional)',
+      heart_notes: 'Taif Rose, Velvet Magnolia, Lily of the Valley (Provisional)',
+      base_notes: 'Silk Musk, Sandalwood, Pale Amber (Provisional)',
+      longevity_claim: '8+ hours (Provisional — update after wear-test)',
+      accent_color: '#2A3380',
+      description:
+        'Set in a deep royal-cobalt frosted flacon, Sabaya Rose pairs luminous Taif rose petals with soft powdery musk and bright citrus lift.',
+      story:
+        'Composed as an elevated daily floral signature that transitions gracefully from sunlit afternoons to evening dinners.',
+      image_url: '/assets/aistudio/file_00000000a94882118e354a33ea9b628e_5517a4f5.png',
+      alt_text: 'Al Fajr Scents Sabaya Rose Eau de Parfum 50ml cobalt bottle inside black presentation box',
+    },
+    {
+      category_id: getCatId('oceanic-fresh'),
+      name: 'Pure Sport',
+      slug: 'pure-sport',
+      subtitle: 'Kinetic frosted sage citrus, mint & clean woods',
+      price_pkr: 6600,
+      stock_quantity: 19,
+      fragrance_family: 'Aromatic Citrus Sport',
+      scent_profile: 'Energetic, Crisp, Clean',
+      top_notes: 'Mandarin Zest, Crushed Mint, Aldehydes (Provisional)',
+      heart_notes: 'White Pepper, Neroli, Aquatic Sage (Provisional)',
+      base_notes: 'Cedarwood, Tonka Bean, Clean Vetiver (Provisional)',
+      longevity_claim: '7–9 hours (Provisional — update after wear-test)',
+      accent_color: '#4F5A36',
+      description:
+        'Encased in a brushed sage-metallic 50ml flacon, Pure Sport brings invigorating citrus clarity and clean cedar energy to active daily wear.',
+      story:
+        'Formulated for warm weather endurance, gym-to-office transitions, and fresh daytime confidence.',
+      image_url: '/assets/aistudio/file_00000000715881f4a9a449ad9b631bbd_03324422.png',
+      alt_text: 'Al Fajr Scents Pure Sport Eau de Parfum 50ml sage bottle inside gilded presentation box',
+    },
+    {
+      category_id: getCatId('amber-spiced'),
+      name: 'Pure Aura',
+      slug: 'pure-aura',
+      subtitle: 'Golden amber prism topped with polished brass dome',
+      price_pkr: 7400,
+      stock_quantity: 15,
+      fragrance_family: 'Warm Amber Musk',
+      scent_profile: 'Luminous, Warm, Intimate',
+      top_notes: 'Golden Pear, Cardamom Pod, White Bergamot (Provisional)',
+      heart_notes: 'Orange Blossom, Ambergris, Velvet Cashmeran (Provisional)',
+      base_notes: 'Benzoin Tears, Creamy Sandalwood, Musk (Provisional)',
+      longevity_claim: '8–10 hours (Provisional — update after wear-test)',
+      accent_color: '#9A6B21',
+      description:
+        'Glowing from cool teal light into molten amber glass, Pure Aura radiates warm cardamom, orange blossom, and silky benzoin resin.',
+      story:
+        'Crafted to mirror first light at dawn—quietly radiant, inviting, and effortlessly enduring.',
+      image_url: '/assets/aistudio/file_00000000a1748207be0abcc85842f054_716c0396.png',
+      alt_text: 'Al Fajr Scents Pure Aura Eau de Parfum 50ml golden amber glass bottle with gold cap inside box',
+    },
+    {
+      category_id: getCatId('amber-spiced'),
+      name: 'Red Signature',
+      slug: 'red-signature',
+      subtitle: 'Emerald-spiced saffron, blood orange & golden woods',
+      price_pkr: 7700,
+      stock_quantity: 13,
+      fragrance_family: 'Spiced Citrus Amber',
+      scent_profile: 'Bold, Regal, Expressive',
+      top_notes: 'Blood Orange, Kashmiri Saffron, Crushed Pink Pepper (Provisional)',
+      heart_notes: 'Amberwood, Spiced Jasmine, Fir Balsam (Provisional)',
+      base_notes: 'Cedar Resin, Burnt Sugar Accord, Oakmoss (Provisional)',
+      longevity_claim: '9–11 hours (Provisional — update after wear-test)',
+      accent_color: '#8B261D',
+      description:
+        'Radiant emerald-to-sunset glass crowned with a mirrored gold dome, Red Signature makes a commanding entrance with spiced saffron and warm amberwood.',
+      story:
+        'Designed for milestone celebrations, formal evenings, and unmistakable signature projection.',
+      image_url: '/assets/aistudio/file_00000000b9f08211a3b218736bb98cd4_8567d270.png',
+      alt_text: 'Al Fajr Scents Red Signature Eau de Parfum 50ml emerald-gold bottle with gold cap inside box',
+    },
+  ];
+
+  const tx = db.transaction(() => {
+    // 1. Replace legacy AI-styled images with new studio box-and-bottle shots while preserving physical camera photos and admin uploads
+    for (const [slug, studio] of Object.entries(studioPrimaryBySlug)) {
+      const prod = db.prepare('SELECT id FROM products WHERE slug = ?').get(slug) as { id: number } | undefined;
+      if (!prod) continue;
+
+      const imgs = db
+        .prepare('SELECT id, image_url, is_primary FROM product_images WHERE product_id = ? ORDER BY sort_order ASC, id ASC')
+        .all(prod.id) as Array<{ id: number; image_url: string; is_primary: number }>;
+
+      // Delete any legacy AI-generated image rows
+      const hasCustomUpload = imgs.some((img) => img.image_url.startsWith('/uploads/'));
+      for (const img of imgs) {
+        if (aiLegacyUrls.has(img.image_url)) {
+          db.prepare('DELETE FROM product_images WHERE id = ?').run(img.id);
+        }
+      }
+
+      // Ensure new studio image exists as primary if no custom admin upload replaced it
+      const hasStudio = db
+        .prepare('SELECT id FROM product_images WHERE product_id = ? AND image_url = ?')
+        .get(prod.id, studio.url) as { id: number } | undefined;
+
+      if (!hasStudio && !hasCustomUpload) {
+        db.prepare('UPDATE product_images SET is_primary = 0, sort_order = sort_order + 1 WHERE product_id = ?').run(prod.id);
+        db.prepare(
+          'INSERT INTO product_images (product_id, image_url, alt_text, shot_type, sort_order, is_primary) VALUES (?, ?, ?, ?, 0, 1)'
+        ).run(prod.id, studio.url, studio.alt, 'packshot');
+      }
+
+      // Make sure all seeded products are featured in the collection
+      db.prepare('UPDATE products SET is_featured = 1 WHERE id = ?').run(prod.id);
+    }
+
+    // Also add Rose Whisper's authentic physical photo as secondary if missing and keep Blu Sea / Golden Drop physical shots
+    const rw = db.prepare('SELECT id FROM products WHERE slug = ?').get('rose-whisper') as { id: number } | undefined;
+    if (rw) {
+      const rwPhysical = '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.32_AM__2__3323ec31.jpeg';
+      const exists = db.prepare('SELECT id FROM product_images WHERE product_id = ? AND image_url = ?').get(rw.id, rwPhysical);
+      if (!exists) {
+        db.prepare(
+          'INSERT INTO product_images (product_id, image_url, alt_text, shot_type, sort_order, is_primary) VALUES (?, ?, ?, ?, 1, 0)'
+        ).run(rw.id, rwPhysical, 'Authentic physical packaging photograph of Rose Whisper 50ml Eau de Parfum', 'packaging');
+      }
+    }
+
+    // 2. Ensure all 5 additional creations exist in DB
+    const insertProd = db.prepare(`
+      INSERT INTO products (
+        category_id, name, slug, subtitle, concentration, size_ml, price_pkr, stock_quantity,
+        fragrance_family, scent_profile, top_notes, heart_notes, base_notes, longevity_claim,
+        accent_color, description, story, seo_title, seo_description, is_visible, is_featured, is_verified_data
+      ) VALUES (?, ?, ?, ?, 'Eau de Parfum', 50, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, 0)
+    `);
+    const insertImg = db.prepare(`
+      INSERT INTO product_images (product_id, image_url, alt_text, shot_type, sort_order, is_primary)
+      VALUES (?, ?, ?, 'packshot', 0, 1)
+    `);
+
+    for (const np of additionalProducts) {
+      const exists = db.prepare('SELECT id FROM products WHERE slug = ?').get(np.slug) as { id: number } | undefined;
+      if (!exists) {
+        const res = insertProd.run(
+          np.category_id,
+          np.name,
+          np.slug,
+          np.subtitle,
+          np.price_pkr,
+          np.stock_quantity,
+          np.fragrance_family,
+          np.scent_profile,
+          np.top_notes,
+          np.heart_notes,
+          np.base_notes,
+          np.longevity_claim,
+          np.accent_color,
+          np.description,
+          np.story,
+          `${np.name} Eau de Parfum 50ml | Al Fajr Scents`,
+          `Shop ${np.name} 50ml Eau de Parfum by Al Fajr Scents across Pakistan.`
+        );
+        insertImg.run(Number(res.lastInsertRowid), np.image_url, np.alt_text);
+      }
+    }
+
+    // 3. Upgrade journal article cover images from legacy AI URLs to crisp studio photos
+    const journalCoverMap: Record<string, string> = {
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg': '/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png',
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg': '/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png',
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg': '/assets/aistudio/file_00000000865c81f497b56283cde25fd2_d2b18716.png',
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM__1__5d91781b.jpeg': '/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png',
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__2__289636cd.jpeg': '/assets/aistudio/file_00000000247c81f4894052c22c49c7b6_e640305c.png',
+      '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM_30097205.jpeg': '/assets/aistudio/file_00000000d73081f48dd197080dc56929_d23c538b.png',
+    };
+    const updateCover = db.prepare('UPDATE journal_articles SET cover_image = ? WHERE cover_image = ?');
+    for (const [oldUrl, newUrl] of Object.entries(journalCoverMap)) {
+      updateCover.run(newUrl, oldUrl);
+    }
+  });
+
+  tx();
 }

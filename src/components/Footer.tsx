@@ -176,10 +176,10 @@ export function Footer() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A46A]">Our Collection</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
               <li><Link to="/products/blu-mare" className="hover:text-white transition-colors">Blu Mare — 50ml EDP</Link></li>
-              <li><Link to="/products/blu-sea" className="hover:text-white transition-colors">Blu Sea — 50ml EDP</Link></li>
               <li><Link to="/products/silver-coast" className="hover:text-white transition-colors">Silver Coast — 50ml EDP</Link></li>
               <li><Link to="/products/shadow-x" className="hover:text-white transition-colors">Shadow X — 50ml EDP</Link></li>
-              <li><Link to="/products/midnight-aura" className="hover:text-white transition-colors">Midnight Aura — 50ml EDP</Link></li>
+              <li><Link to="/products/oud-x" className="hover:text-white transition-colors">Oud X — 50ml EDP</Link></li>
+              <li><Link to="/products/qamrah" className="hover:text-white transition-colors">Qamrah — 50ml EDP</Link></li>
               <li><Link to="/products/rose-whisper" className="hover:text-white transition-colors">Rose Whisper — 50ml EDP</Link></li>
             </ul>
           </div>

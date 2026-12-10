@@ -178,7 +178,16 @@ export function Header() {
                       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A6826]">
                         Explore House
                       </p>
-                      <ul className="mt-3 space-y-2.5 text-sm">
+                      <ul className="mt-3 space-y-2 text-sm">
+                        <li>
+                          <Link
+                            to="/products/oud-x"
+                            onClick={() => setMegaOpen(false)}
+                            className="text-[#302018]/80 hover:text-[#10100E] transition-colors"
+                          >
+                            Oud X
+                          </Link>
+                        </li>
                         <li>
                           <Link
                             to="/products/qamrah"
@@ -190,20 +199,38 @@ export function Header() {
                         </li>
                         <li>
                           <Link
-                            to="/products/gentlemen"
+                            to="/products/sabaya-rose"
                             onClick={() => setMegaOpen(false)}
                             className="text-[#302018]/80 hover:text-[#10100E] transition-colors"
                           >
-                            Gentlemen Tailored
+                            Sabaya Rose
                           </Link>
                         </li>
                         <li>
                           <Link
-                            to="/products/golden-drop"
+                            to="/products/pure-sport"
                             onClick={() => setMegaOpen(false)}
                             className="text-[#302018]/80 hover:text-[#10100E] transition-colors"
                           >
-                            Golden Drop Amber
+                            Pure Sport
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/products/pure-aura"
+                            onClick={() => setMegaOpen(false)}
+                            className="text-[#302018]/80 hover:text-[#10100E] transition-colors"
+                          >
+                            Pure Aura
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/products/red-signature"
+                            onClick={() => setMegaOpen(false)}
+                            className="text-[#302018]/80 hover:text-[#10100E] transition-colors"
+                          >
+                            Red Signature
                           </Link>
                         </li>
                         <li className="pt-2 border-t border-[#10100E]/10">

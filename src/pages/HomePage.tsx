@@ -17,8 +17,6 @@ import { useStore } from '../context/StoreContext';
 import { ProductCard } from '../components/ProductCard';
 import { BrandMonogram } from '../components/BrandMark';
 import { SEOHead } from '../components/SEOHead';
-import qamrahHeroImg from '../assets/images/qamrah_navy_hero_1794808311079.jpg';
-import shadowXHeroImg from '../assets/images/shadowx_branches_hero_1794808312897.jpg';
 import type { JournalArticle, Product } from '../types';
 
 const HERO_SLIDES = [
@@ -42,29 +40,29 @@ const COLLECTION_MATCHES = [
     title: 'Oceanic & Fresh',
     subtitle: 'Crisp marine clarity, sea salt & sunlit citrus.',
     categorySlug: 'oceanic-fresh',
-    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.28_AM_a80b65ec.jpeg',
-    alt: 'Blu Mare 50ml Eau de Parfum poolside overlooking coastal horizon',
+    image: '/assets/aistudio/file_00000000d68882078ffccefdb257fe13_3b317760.png',
+    alt: 'Blu Mare 50ml Eau de Parfum bottle and matte-black gilded presentation box',
   },
   {
     title: 'Woody & Smoky',
     subtitle: 'Smoked agarwood, charred cedar & dark resin.',
     categorySlug: 'woody-smoky',
-    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg',
-    alt: 'Shadow X 50ml Eau de Parfum beside dark oud wood and brass lantern',
+    image: '/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png',
+    alt: 'Shadow X 50ml Eau de Parfum bottle and matte-black gilded presentation box',
   },
   {
     title: 'Amber & Spiced',
     subtitle: 'Golden amber glow, cardamom & warm sandalwood.',
     categorySlug: 'amber-spiced',
-    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg',
-    alt: 'Silver Coast 50ml emerald and amber bottle on stone by waterfall',
+    image: '/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png',
+    alt: 'Silver Coast 50ml Eau de Parfum bottle and matte-black gilded presentation box',
   },
   {
     title: 'Floral & Velvet',
     subtitle: 'Midnight Damascus rose, saffron & soft cashmere.',
     categorySlug: 'floral-velvet',
-    image: '/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.26_AM_c6d54422.jpeg',
-    alt: 'Rose Whisper 50ml frosted blue bottle beside midnight roses',
+    image: '/assets/aistudio/file_00000000865c81f497b56283cde25fd2_d2b18716.png',
+    alt: 'Rose Whisper 50ml Eau de Parfum bottle and matte-black gilded presentation box',
   },
 ];
 
@@ -113,7 +111,11 @@ export function HomePage() {
   const collectorReserve =
     bestSellers.length > 0
       ? bestSellers
-      : catalogSource.filter((p) => ['qamrah', 'gentlemen', 'golden-drop', 'blu-sea'].includes(p.slug));
+      : catalogSource.filter((p) =>
+          ['qamrah', 'oud-x', 'red-signature', 'pure-aura', 'gentlemen', 'golden-drop', 'sabaya-rose', 'pure-sport'].includes(
+            p.slug
+          )
+        );
 
   const scrollTrack = (ref: React.RefObject<HTMLDivElement | null>, dir: 'left' | 'right') => {
     if (!ref.current) return;
@@ -194,8 +196,8 @@ export function HomePage() {
                     className="group relative aspect-[3/4] overflow-hidden rounded-t-xl border border-[#C6A46A]/35 bg-[#10100E] shadow-2xl transition-transform duration-300 hover:-translate-y-1.5"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.28_AM_a80b65ec.jpeg"
-                      alt="Blu Mare 50ml Eau de Parfum"
+                      src="/assets/aistudio/file_00000000d68882078ffccefdb257fe13_3b317760.png"
+                      alt="Blu Mare 50ml Eau de Parfum studio bottle and box"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -209,8 +211,8 @@ export function HomePage() {
                     className="group relative -translate-y-4 aspect-[3/4] overflow-hidden rounded-t-xl border border-[#C6A46A]/55 bg-[#10100E] shadow-2xl transition-transform duration-300 hover:-translate-y-6"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.27_AM__1__92fc8aa5.jpeg"
-                      alt="Silver Coast 50ml Eau de Parfum"
+                      src="/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png"
+                      alt="Silver Coast 50ml Eau de Parfum studio bottle and box"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -224,8 +226,8 @@ export function HomePage() {
                     className="group relative aspect-[3/4] overflow-hidden rounded-t-xl border border-[#C6A46A]/35 bg-[#10100E] shadow-2xl transition-transform duration-300 hover:-translate-y-1.5"
                   >
                     <img
-                      src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.29_AM__1__ad1ae54e.jpeg"
-                      alt="Shadow X 50ml Eau de Parfum"
+                      src="/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png"
+                      alt="Shadow X 50ml Eau de Parfum studio bottle and box"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
@@ -253,29 +255,23 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* SLIDE 2: QAMRAH — LAUNCHING SOON */}
-            <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#071238] text-[#FAF8F5]">
-              <img
-                src={qamrahHeroImg}
-                alt="Al Fajr Scents Qamrah Eau de Parfum 50ml resting on dark basalt stone against deep midnight navy"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-right sm:object-center"
-              />
-              <div className="absolute inset-0 z-10 mx-auto flex max-w-7xl flex-col justify-center px-12 sm:px-16 lg:px-20">
-                <div className="max-w-lg">
+            {/* SLIDE 2: QAMRAH — RESERVE EDITION */}
+            <div className="relative h-full w-full shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_40%,#132864_0%,#071238_60%,#040A20_100%)] text-[#FAF8F5]">
+              <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-8 px-12 py-8 sm:grid-cols-12 sm:px-16 lg:px-20">
+                <div className="sm:col-span-7 max-w-lg">
                   <div className="flex items-center gap-2.5 text-white">
-                    <BrandMonogram className="h-7 w-7 text-white sm:h-9 sm:w-9" />
-                    <span className="font-display text-xs tracking-[0.22em] uppercase text-white/95 sm:text-sm">
+                    <BrandMonogram className="h-7 w-7 text-[#C6A46A] sm:h-9 sm:w-9" />
+                    <span className="font-display text-xs tracking-[0.22em] uppercase text-[#F3DFB8] sm:text-sm">
                       Al Fajr Scents
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:mt-6 sm:text-6xl lg:text-7xl">
-                    Launching
+                  <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:mt-5 sm:text-6xl lg:text-7xl">
+                    Qamrah
                     <br />
-                    Soon
+                    <span className="text-[#F3DFB8]">Reserve</span>
                   </h2>
-                  <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F3E9DE]/95 sm:mt-4 sm:text-base">
-                    A timeless fragrance crafted with elegance and tradition, arriving soon.
+                  <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F3E9DE]/90 sm:mt-4 sm:text-base">
+                    Warm spiced amber, roasted vanilla, and rich resinous woods inside our gilded matte-black 50ml presentation.
                   </p>
                   <div className="mt-5 sm:mt-7">
                     <Link
@@ -287,30 +283,58 @@ export function HomePage() {
                     </Link>
                   </div>
                 </div>
+
+                <div className="hidden sm:flex sm:col-span-5 justify-end">
+                  <Link
+                    to="/products/qamrah"
+                    className="group relative aspect-[3/4] w-full max-w-[330px] lg:max-w-[370px] overflow-hidden rounded-2xl border border-[#C6A46A]/45 bg-[#0D101B] shadow-2xl"
+                  >
+                    <img
+                      src="/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png"
+                      alt="Al Fajr Scents Qamrah Eau de Parfum 50ml studio bottle and gilded presentation box"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
 
             {/* SLIDE 3: SHADOW X — CARVED FROM SILENCE */}
             <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#F6F5F0] text-[#141412]">
-              <img
-                src={shadowXHeroImg}
-                alt="Al Fajr Scents Shadow X 50ml Eau de Parfum resting on sculpted dark branches against warm ivory"
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover object-bottom"
-              />
-              <div className="absolute inset-x-0 top-0 z-10 flex flex-col items-center px-4 pt-8 text-center sm:pt-12 lg:pt-14">
-                <h2 className="font-display text-4xl font-normal uppercase tracking-[0.14em] leading-none text-[#141412] sm:text-5xl lg:text-[62px]">
-                  Shadow X
-                </h2>
-                <p className="mt-2.5 text-xs tracking-[0.04em] text-[#282824] sm:mt-3 sm:text-base">
-                  An eau de parfum carved from silence.
-                </p>
-                <Link
-                  to="/products/shadow-x"
-                  className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-md bg-[#222220] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors hover:bg-[#10100E] sm:mt-5"
-                >
-                  Discover Now
-                </Link>
+              <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-8 px-12 py-8 sm:grid-cols-12 sm:px-16 lg:px-20">
+                <div className="sm:col-span-6 text-center sm:text-left">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6826]">
+                    Woody &amp; Smoky Extract
+                  </p>
+                  <h2 className="mt-2 font-display text-4xl font-normal uppercase tracking-[0.12em] leading-none text-[#141412] sm:text-5xl lg:text-[62px]">
+                    Shadow X
+                  </h2>
+                  <p className="mt-3 max-w-md mx-auto sm:mx-0 text-xs tracking-[0.04em] text-[#282824] sm:text-base">
+                    An eau de parfum carved from silence — smoked oud resin, dark cedarwood, and velvety amber.
+                  </p>
+                  <Link
+                    to="/products/shadow-x"
+                    className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#141412] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors hover:bg-[#8A6826]"
+                  >
+                    Discover Now
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="hidden sm:flex sm:col-span-6 justify-end">
+                  <Link
+                    to="/products/shadow-x"
+                    className="group relative aspect-[3/4] w-full max-w-[330px] lg:max-w-[370px] overflow-hidden rounded-2xl border border-[#10100E]/12 bg-[#ECEAE2] shadow-xl"
+                  >
+                    <img
+                      src="/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png"
+                      alt="Al Fajr Scents Shadow X 50ml Eau de Parfum studio bottle and gilded presentation box"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                </div>
               </div>
             </div>
 
@@ -474,18 +498,18 @@ export function HomePage() {
       </section>
 
       {/* 04 — FULL-WIDTH LIFESTYLE SOCIAL PROOF BANNER */}
-      <section className="relative overflow-hidden bg-[#12324A] text-white">
+      <section className="relative overflow-hidden bg-[#10100E] text-white">
         <div className="relative mx-auto flex min-h-[360px] max-w-7xl items-center px-4 py-16 sm:min-h-[420px] sm:px-6 lg:px-8">
           <img
-            src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.28_AM_a80b65ec.jpeg"
-            alt="Al Fajr Scents Blu Mare bottle on coastal stone"
+            src="/assets/aistudio/file_00000000247c81f4894052c22c49c7b6_e640305c.png"
+            alt="Al Fajr Scents Midnight Aura 50ml Eau de Parfum and matte-black calligraphy presentation box"
             loading="lazy"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover object-center sm:object-right opacity-85"
+            className="absolute inset-0 h-full w-full object-cover object-center sm:object-right opacity-80"
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-r from-[#0C263B] via-[#0C263B]/88 to-[#0C263B]/20"
+            className="absolute inset-0 bg-gradient-to-r from-[#0B0B0B] via-[#0B0B0B]/85 to-[#0B0B0B]/20"
           />
 
           <div className="relative z-10 max-w-xl">
@@ -597,7 +621,7 @@ export function HomePage() {
 
             <ul className="mt-6 space-y-2.5 text-sm text-[#302018]">
               {[
-                '9 Signature 50ml Eau de Parfum Creations',
+                '14 Signature 50ml Eau de Parfum Creations',
                 'Concentrated Oil Blending · 8–12+ Hours Longevity',
                 'Signature Matte-Black Gilded Calligraphy Box',
                 'Carefully Macerated for Smooth Dry-Down',
@@ -623,10 +647,10 @@ export function HomePage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-[#191816] shadow-lg">
+            <div className="aspect-[4/4.2] overflow-hidden rounded-2xl bg-[#191816] shadow-lg">
               <img
-                src="/assets/aistudio/WhatsApp_Image_2026-11-12_at_7.44.30_AM_49eda978.jpeg"
-                alt="Al Fajr Scents luxury matte-black calligraphy presentation box with Rose Whisper 50ml bottle and brass lantern"
+                src="/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png"
+                alt="Al Fajr Scents luxury matte-black calligraphy presentation box with Qamrah 50ml bottle"
                 loading="lazy"
                 referrerPolicy="no-referrer"
                 className="h-full w-full object-cover"
