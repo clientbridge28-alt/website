@@ -1421,48 +1421,83 @@ app.put('/api/admin/settings', requireAdmin, (req, res) => {
 // TECHNICAL SEO ENDPOINTS
 // =======================
 
-app.get('/robots.txt', (req, res) => {
-  const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+const CANONICAL_ORIGIN = (process.env.CANONICAL_SITE_URL || 'https://alfajrscents.pk').replace(/\/$/, '');
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function toIsoDate(raw?: string | null): string {
+  if (raw && raw.trim()) {
+    const d = new Date(raw.includes('T') ? raw : `${raw.replace(' ', 'T')}Z`);
+    if (!Number.isNaN(d.getTime())) {
+      return d.toISOString().slice(0, 10);
+    }
+    if (/^\d{4}-\d{2}-\d{2}/.test(raw)) {
+      return raw.slice(0, 10);
+    }
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
+app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').send(
-    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${baseUrl}/sitemap.xml\n`
+    `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${CANONICAL_ORIGIN}/sitemap.xml\n`
   );
 });
 
-app.get('/sitemap.xml', (req, res) => {
-  const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
-  const staticPaths = [
-    '/',
-    '/shop',
-    '/discover',
-    '/our-story',
-    '/journal',
-    '/track-order',
-    '/about',
-    '/contact',
-    '/faq',
-    '/shipping-policy',
-    '/returns-policy',
-    '/privacy-policy',
-    '/terms',
+app.get('/sitemap.xml', (_req, res) => {
+  const today = new Date().toISOString().slice(0, 10);
+  const staticRoutes: Array<{ path: string; changefreq: string; priority: string }> = [
+    { path: '/', changefreq: 'daily', priority: '1.0' },
+    { path: '/shop', changefreq: 'daily', priority: '0.95' },
+    { path: '/shop?gender=men', changefreq: 'weekly', priority: '0.9' },
+    { path: '/shop?gender=women', changefreq: 'weekly', priority: '0.9' },
+    { path: '/shop?gender=unisex', changefreq: 'weekly', priority: '0.9' },
+    { path: '/discover', changefreq: 'weekly', priority: '0.85' },
+    { path: '/journal', changefreq: 'weekly', priority: '0.8' },
+    { path: '/our-story', changefreq: 'monthly', priority: '0.7' },
+    { path: '/about', changefreq: 'monthly', priority: '0.6' },
+    { path: '/track-order', changefreq: 'monthly', priority: '0.6' },
+    { path: '/contact', changefreq: 'monthly', priority: '0.6' },
+    { path: '/faq', changefreq: 'monthly', priority: '0.6' },
+    { path: '/shipping-policy', changefreq: 'monthly', priority: '0.4' },
+    { path: '/returns-policy', changefreq: 'monthly', priority: '0.4' },
+    { path: '/privacy-policy', changefreq: 'monthly', priority: '0.4' },
+    { path: '/terms', changefreq: 'monthly', priority: '0.4' },
   ];
-  const products = db.prepare('SELECT slug, updated_at FROM products WHERE is_visible = 1').all() as {
+
+  const products = db
+    .prepare('SELECT slug, updated_at FROM products WHERE is_visible = 1 ORDER BY id ASC')
+    .all() as {
     slug: string;
     updated_at: string;
   }[];
-  const articles = db.prepare('SELECT slug, published_at FROM journal_articles').all() as {
+
+  const articles = db
+    .prepare('SELECT slug, published_at FROM journal_articles ORDER BY id ASC')
+    .all() as {
     slug: string;
     published_at: string;
   }[];
 
   const urls = [
-    ...staticPaths.map((p) => `<url><loc>${baseUrl}${p}</loc><changefreq>weekly</changefreq></url>`),
+    ...staticRoutes.map(
+      (r) =>
+        `  <url>\n    <loc>${escapeXml(`${CANONICAL_ORIGIN}${r.path}`)}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`
+    ),
     ...products.map(
       (p) =>
-        `<url><loc>${baseUrl}/products/${p.slug}</loc><lastmod>${p.updated_at.slice(0, 10)}</lastmod><changefreq>weekly</changefreq></url>`
+        `  <url>\n    <loc>${escapeXml(`${CANONICAL_ORIGIN}/products/${p.slug}`)}</loc>\n    <lastmod>${toIsoDate(p.updated_at)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.85</priority>\n  </url>`
     ),
     ...articles.map(
       (a) =>
-        `<url><loc>${baseUrl}/journal/${a.slug}</loc><lastmod>${a.published_at.slice(0, 10)}</lastmod><changefreq>monthly</changefreq></url>`
+        `  <url>\n    <loc>${escapeXml(`${CANONICAL_ORIGIN}/journal/${a.slug}`)}</loc>\n    <lastmod>${toIsoDate(a.published_at)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.7</priority>\n  </url>`
     ),
   ];
 
@@ -1471,12 +1506,11 @@ app.get('/sitemap.xml', (req, res) => {
   );
 });
 
-app.get('/api/merchant-feed.xml', (req, res) => {
-  const baseUrl = (process.env.APP_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+app.get('/api/merchant-feed.xml', (_req, res) => {
   const rows = db
     .prepare(
       `SELECT p.*, (SELECT image_url FROM product_images WHERE product_id = p.id ORDER BY is_primary DESC LIMIT 1) as image_url
-       FROM products p WHERE p.is_visible = 1`
+       FROM products p WHERE p.is_visible = 1 ORDER BY p.id ASC`
     )
     .all() as Array<{
     id: number;
@@ -1494,8 +1528,8 @@ app.get('/api/merchant-feed.xml', (req, res) => {
   <g:id>${p.id}</g:id>
   <g:title><![CDATA[${p.name} Eau de Parfum 50ml]]></g:title>
   <g:description><![CDATA[${p.description}]]></g:description>
-  <g:link>${baseUrl}/products/${p.slug}</g:link>
-  <g:image_link>${baseUrl}${p.image_url || ''}</g:image_link>
+  <g:link>${escapeXml(`${CANONICAL_ORIGIN}/products/${p.slug}`)}</g:link>
+  <g:image_link>${escapeXml(`${CANONICAL_ORIGIN}${p.image_url || ''}`)}</g:image_link>
   <g:availability>${p.stock_quantity > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>
   <g:price>${p.price_pkr} PKR</g:price>
   <g:brand>Al Fajr Scents</g:brand>
@@ -1505,7 +1539,7 @@ app.get('/api/merchant-feed.xml', (req, res) => {
     .join('\n');
 
   res.type('application/xml').send(
-    `<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n<channel>\n<title>Al Fajr Scents Product Feed</title>\n<link>${baseUrl}</link>\n${itemsXml}\n</channel>\n</rss>`
+    `<?xml version="1.0" encoding="UTF-8"?>\n<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n<channel>\n<title>Al Fajr Scents Product Feed</title>\n<link>${escapeXml(CANONICAL_ORIGIN)}</link>\n${itemsXml}\n</channel>\n</rss>`
   );
 });
 

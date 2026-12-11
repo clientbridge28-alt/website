@@ -10,8 +10,9 @@ export function OurStoryPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
       <SEOHead
-        title="Our Story & Craft | Al Fajr Scents"
-        description="Learn the philosophy and craftsmanship behind Al Fajr Scents, a Pakistani luxury Eau de Parfum house."
+        title="Our Story & Craft — Pakistani Luxury Perfume House | Al Fajr Scents"
+        description="Learn the philosophy and craftsmanship behind Al Fajr Scents, a Karachi-based Pakistani luxury 50ml Eau de Parfum house."
+        keywords="Al Fajr Scents, Pakistani perfume brand, luxury perfumes in Pakistan, Karachi fragrance house, 50ml Eau de Parfum Pakistan"
         canonicalPath="/our-story"
       />
 
@@ -94,8 +95,9 @@ export function ContactPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title="Contact Concierge | Al Fajr Scents"
-        description="Reach the Al Fajr Scents client concierge for fragrance guidance, gifting orders, or delivery support in Pakistan."
+        title="Contact Client Concierge | Al Fajr Scents Pakistan"
+        description="Reach the Al Fajr Scents client concierge in Karachi for fragrance guidance, gifting orders, or nationwide Cash on Delivery support in Pakistan."
+        keywords="contact Al Fajr Scents, buy perfumes online Pakistan cash on delivery, Malir Karachi perfume house"
         canonicalPath="/contact"
       />
 
@@ -216,9 +218,22 @@ export function FaqPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title="Frequently Asked Questions | Al Fajr Scents"
-        description="Answers on Al Fajr Scents bottle sizes, Cash on Delivery across Pakistan, shipping timelines, and fragrance care."
+        title="Frequently Asked Questions | Al Fajr Scents Pakistan"
+        description="Answers on Al Fajr Scents 50ml Eau de Parfum bottles, Cash on Delivery across Pakistan, shipping timelines, and fragrance care."
+        keywords="Al Fajr Scents FAQ, buy perfumes online Pakistan cash on delivery, 50ml Eau de Parfum Pakistan"
         canonicalPath="/faq"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: FAQS.map((item) => ({
+            '@type': 'Question',
+            name: item.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.a,
+            },
+          })),
+        }}
       />
       <h1 className="font-display text-4xl font-normal text-[#10100E]">Frequently Asked Questions</h1>
       <div className="mt-8 divide-y divide-[#10100E]/15 border-y border-[#10100E]/15">
@@ -290,7 +305,12 @@ export function PolicyPage({ type }: { type: 'shipping' | 'returns' | 'privacy' 
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
-      <SEOHead title={`${doc.title} | Al Fajr Scents`} description={doc.body[0]} canonicalPath={doc.path} />
+      <SEOHead
+        title={`${doc.title} | Al Fajr Scents Pakistan`}
+        description={doc.body[0]}
+        keywords={`${doc.title}, Al Fajr Scents, buy perfumes online Pakistan cash on delivery`}
+        canonicalPath={doc.path}
+      />
       <h1 className="font-display text-4xl font-normal text-[#10100E]">{doc.title}</h1>
       <div className="mt-8 space-y-5 text-sm leading-relaxed text-[#302018]">
         {doc.body.map((p, i) => (

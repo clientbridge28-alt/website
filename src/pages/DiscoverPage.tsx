@@ -56,8 +56,9 @@ export function DiscoverPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title="Find Your Signature Scent & Layering Guide | Al Fajr Scents"
-        description="Discover your ideal Al Fajr Scents 50ml Eau de Parfum by mood, season, and occasion, and explore curated scent layering pairings."
+        title="Scent Finder & Perfume Layering Guide Pakistan | Al Fajr Scents"
+        description="Discover your ideal Al Fajr Scents 50ml Eau de Parfum by mood, season, and occasion, and explore curated oud, amber & floral layering rituals across Pakistan."
+        keywords="perfume finder Pakistan, oud layering guide Pakistan, long lasting Eau de Parfum Pakistan, luxury perfumes in Pakistan, Al Fajr Scents"
         canonicalPath="/discover"
       />
 

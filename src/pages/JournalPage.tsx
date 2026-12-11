@@ -36,8 +36,22 @@ export function JournalPage() {
         <SEOHead
           title={`${article.title} | Al Fajr Scents Journal`}
           description={article.excerpt}
+          keywords={`${article.category}, ${article.title}, luxury perfumes in Pakistan, long lasting Eau de Parfum Pakistan, Al Fajr Scents`}
           canonicalPath={`/journal/${article.slug}`}
           ogImage={article.cover_image}
+          ogType="article"
+          jsonLd={{
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: article.title,
+            description: article.excerpt,
+            image: article.cover_image.startsWith('http')
+              ? article.cover_image
+              : `https://alfajrscents.pk${article.cover_image}`,
+            datePublished: article.published_at,
+            author: { '@type': 'Organization', name: 'Al Fajr Scents' },
+            publisher: { '@type': 'Organization', name: 'Al Fajr Scents', url: 'https://alfajrscents.pk' },
+          }}
         />
 
         <Link
@@ -91,8 +105,9 @@ export function JournalPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title="The Fragrance Journal — Perfume Guides & Education | Al Fajr Scents"
-        description="Read perfume guides on signature scent selection, top/heart/base notes, layering combinations, and fragrance longevity."
+        title="The Fragrance Journal — Perfume Guides in Pakistan | Al Fajr Scents"
+        description="Read perfume guides on choosing long lasting Eau de Parfum, oud layering, fragrance notes, and scent preservation in Pakistan."
+        keywords="perfume guide Pakistan, oud perfume Pakistan, fragrance layering tips, long lasting Eau de Parfum Pakistan, Al Fajr Scents Journal"
         canonicalPath="/journal"
       />
 

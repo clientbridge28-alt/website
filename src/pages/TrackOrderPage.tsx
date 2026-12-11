@@ -40,8 +40,9 @@ export function TrackOrderPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title="Track Your Order | Al Fajr Scents"
-        description="Verify and track your Al Fajr Scents order status across Pakistan using your order number and phone verification."
+        title="Track Your Perfume Order in Pakistan | Al Fajr Scents"
+        description="Verify and track your Al Fajr Scents perfume order status across Pakistan using your order number and phone verification."
+        keywords="track perfume order Pakistan, Al Fajr Scents order tracking, cash on delivery perfume Pakistan"
         canonicalPath="/track-order"
       />
 

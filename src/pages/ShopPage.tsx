@@ -115,16 +115,53 @@ export function ShopPage() {
   const activeSpotlight =
     gender === 'men' || gender === 'women' || gender === 'unisex' ? GENDER_SPOTLIGHTS[gender] : null;
 
+  const shopSeoMap = {
+    men: {
+      title: "Best Men's Perfumes in Pakistan — 50ml Eau de Parfum | Al Fajr Scents",
+      description:
+        "Shop the best long lasting men's perfumes in Pakistan at Al Fajr Scents. Discover Oud X, Shadow X, Gentlemen, Pure Sport & Blu Sea 50ml Eau de Parfum with Cash on Delivery.",
+      keywords:
+        "best men's perfume in Pakistan, men's oud perfume Pakistan, long lasting men Eau de Parfum Pakistan, Oud X, Shadow X, Gentlemen, Pure Sport, buy perfumes online Pakistan cash on delivery",
+      canonicalPath: '/shop?gender=men',
+      ogImage: GENDER_SPOTLIGHTS.men.boxImage,
+    },
+    women: {
+      title: "Best Women's Perfumes in Pakistan — 50ml Eau de Parfum | Al Fajr Scents",
+      description:
+        "Explore luxury women's perfumes in Pakistan at Al Fajr Scents. Long lasting 50ml floral & fresh Eau de Parfum including Blu Mare, Rose Whisper & Sabaya Rose.",
+      keywords:
+        "best women's perfume in Pakistan, luxury perfumes for women Pakistan, long lasting floral perfume Pakistan, Blu Mare, Rose Whisper, Sabaya Rose, Al Fajr Scents",
+      canonicalPath: '/shop?gender=women',
+      ogImage: GENDER_SPOTLIGHTS.women.boxImage,
+    },
+    unisex: {
+      title: 'Unisex Perfumes & Oud Fragrances in Pakistan | Al Fajr Scents',
+      description:
+        'Shop long lasting unisex fragrances in Pakistan. Explore Silver Coast, Qamrah, Midnight Aura, Golden Drop, Pure Aura & Red Signature 50ml Eau de Parfum.',
+      keywords:
+        'unisex fragrances Pakistan, oud perfume Pakistan, amber spiced perfume Pakistan, Silver Coast, Qamrah, Midnight Aura, Golden Drop, 50ml Eau de Parfum Pakistan',
+      canonicalPath: '/shop?gender=unisex',
+      ogImage: GENDER_SPOTLIGHTS.unisex.boxImage,
+    },
+    all: {
+      title: 'Shop Luxury Perfumes in Pakistan — 50ml Eau de Parfum | Al Fajr Scents',
+      description:
+        "Browse Al Fajr Scents complete men's, women's & unisex 50ml Eau de Parfum collection in Pakistan. Nationwide Cash on Delivery and Bank Transfer.",
+      keywords:
+        "luxury perfumes in Pakistan, buy perfumes online Pakistan cash on delivery, 50ml Eau de Parfum Pakistan, long lasting Eau de Parfum Pakistan, Al Fajr Scents",
+      canonicalPath: '/shop',
+      ogImage: '/assets/aistudio/Perfume_bottle_on_coastal_rocks_e51ea41c_2K_65088449.jpg',
+    },
+  }[gender === 'men' || gender === 'women' || gender === 'unisex' ? gender : 'all'];
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <SEOHead
-        title={
-          activeSpotlight
-            ? `${activeSpotlight.title} — 50ml Eau de Parfum | Al Fajr Scents`
-            : 'Shop All Fragrances — 50ml Eau de Parfum | Al Fajr Scents'
-        }
-        description="Browse the complete Al Fajr Scents Men, Women, and Unisex collection. Filter by collection, fragrance family, and price in PKR across Pakistan."
-        canonicalPath="/shop"
+        title={shopSeoMap.title}
+        description={shopSeoMap.description}
+        keywords={shopSeoMap.keywords}
+        canonicalPath={shopSeoMap.canonicalPath}
+        ogImage={shopSeoMap.ogImage}
       />
 
       {activeSpotlight ? (

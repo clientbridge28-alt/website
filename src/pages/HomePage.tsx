@@ -176,10 +176,39 @@ export function HomePage() {
   return (
     <div className="bg-white text-[#10100E]">
       <SEOHead
-        title="Al Fajr Scents — Luxury Eau de Parfum House | Pakistan"
-        description="Discover Al Fajr Scents, a Pakistani fine fragrance house crafting distinctive 50ml Eau de Parfum creations including Blu Mare, Silver Coast, Shadow X, Midnight Aura, Qamrah, and Rose Whisper."
+        title="Al Fajr Scents — Luxury Perfumes & 50ml Eau de Parfum in Pakistan"
+        description="Shop luxury perfumes in Pakistan at Al Fajr Scents. Long lasting 50ml Eau de Parfum for men, women & unisex including Blu Mare, Silver Coast, Shadow X, Oud X & Qamrah with Cash on Delivery."
+        keywords="Al Fajr Scents, luxury perfumes in Pakistan, long lasting Eau de Parfum Pakistan, best men's perfume in Pakistan, best women's perfume in Pakistan, oud perfume Pakistan, unisex fragrances Pakistan, buy perfumes online Pakistan cash on delivery, 50ml Eau de Parfum Pakistan"
         canonicalPath="/"
         ogImage="/assets/aistudio/Perfume_bottle_on_coastal_rocks_e51ea41c_2K_65088449.jpg"
+        jsonLd={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'Organization',
+            name: 'Al Fajr Scents',
+            url: 'https://alfajrscents.pk',
+            logo: 'https://alfajrscents.pk/assets/aistudio/Perfume_bottle_on_coastal_rocks_e51ea41c_2K_65088449.jpg',
+            email: 'helloalfajrscents@gmail.com',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Malir, Karachi',
+              addressCountry: 'PK',
+            },
+            description:
+              "Luxury 50ml Eau de Parfum house in Pakistan crafting long lasting men's, women's, oud, and unisex fragrances.",
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebSite',
+            name: 'Al Fajr Scents',
+            url: 'https://alfajrscents.pk',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: 'https://alfajrscents.pk/search?q={search_term_string}',
+              'query-input': 'required name=search_term_string',
+            },
+          },
+        ]}
       />
 
       {/* 01 — FULL-WIDTH CAMPAIGN HERO CAROUSEL */}
@@ -499,7 +528,7 @@ export function HomePage() {
       </section>
 
       {/* 02 — CONTINUOUS BLACK MARQUEE BAR */}
-      <div className="flex h-[34.7894px] w-[885.889px] items-center overflow-hidden bg-[#0B0B0B] text-white border-y border-white/10">
+      <div className="flex h-[35px] w-full items-center overflow-hidden bg-[#0B0B0B] text-white border-y border-white/10">
         <div className="animate-af-marquee items-center">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-10 pr-10 shrink-0" aria-hidden={dup === 1}>

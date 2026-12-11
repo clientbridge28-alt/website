@@ -4,7 +4,7 @@ import { Plus, Minus, ShoppingBag, Heart, Truck, RotateCcw, ShieldCheck } from '
 import { useStore } from '../context/StoreContext';
 import { ProductCard, formatPKR } from '../components/ProductCard';
 import { ProductReviews } from '../components/ProductReviews';
-import { SEOHead } from '../components/SEOHead';
+import { SEOHead, SITE_URL } from '../components/SEOHead';
 import type { Product, Review } from '../types';
 
 export function ProductDetailPage() {
@@ -47,19 +47,35 @@ export function ProductDetailPage() {
 
   const jsonLd = useMemo(() => {
     if (!product) return undefined;
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://alfajrscents.pk';
+    const origin = SITE_URL;
     const primaryImg = product.images?.[0]?.image_url;
+    const absImages = (product.images || [])
+      .map((img) =>
+        img.image_url.startsWith('http')
+          ? img.image_url
+          : `${origin}${img.image_url.startsWith('/') ? img.image_url : `/${img.image_url}`}`
+      )
+      .filter(Boolean);
     const avgRating =
       reviews.length > 0
         ? Number((reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1))
         : null;
+    const genderLabel =
+      product.gender === 'men' ? "Men's Collection" : product.gender === 'women' ? "Women's Collection" : 'Unisex';
+    const genderPath =
+      product.gender === 'men' || product.gender === 'women' || product.gender === 'unisex'
+        ? `${origin}/shop?gender=${product.gender}`
+        : `${origin}/shop`;
+
     return [
       {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: `${product.name} ${product.concentration} ${product.size_ml}ml`,
-        image: primaryImg ? [`${origin}${primaryImg}`] : [],
-        description: product.description,
+        sku: product.slug.toUpperCase(),
+        category: `${product.fragrance_family} Fragrance · ${genderLabel}`,
+        image: absImages.length > 0 ? absImages : primaryImg ? [`${origin}${primaryImg}`] : [],
+        description: product.seo_description || product.description,
         brand: {
           '@type': 'Brand',
           name: 'Al Fajr Scents',
@@ -78,8 +94,14 @@ export function ProductDetailPage() {
           url: `${origin}/products/${product.slug}`,
           priceCurrency: 'PKR',
           price: product.price_pkr,
+          itemCondition: 'https://schema.org/NewCondition',
           availability:
             product.stock_quantity > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+          seller: {
+            '@type': 'Organization',
+            name: 'Al Fajr Scents',
+            url: origin,
+          },
         },
       },
       {
@@ -88,7 +110,8 @@ export function ProductDetailPage() {
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: origin },
           { '@type': 'ListItem', position: 2, name: 'Shop', item: `${origin}/shop` },
-          { '@type': 'ListItem', position: 3, name: product.name, item: `${origin}/products/${product.slug}` },
+          { '@type': 'ListItem', position: 3, name: genderLabel, item: genderPath },
+          { '@type': 'ListItem', position: 4, name: product.name, item: `${origin}/products/${product.slug}` },
         ],
       },
     ];
@@ -130,10 +153,21 @@ export function ProductDetailPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <SEOHead
-        title={product.seo_title || `${product.name} ${product.concentration} ${product.size_ml}ml | Al Fajr Scents`}
-        description={product.seo_description || product.description}
+        title={product.seo_title || `${product.name} ${product.concentration} ${product.size_ml}ml | Al Fajr Scents Pakistan`}
+        description={
+          product.seo_description ||
+          `${product.name} (${product.size_ml}ml ${product.concentration}) by Al Fajr Scents — ${product.description}`
+        }
+        keywords={`${product.name} perfume Pakistan, ${product.name} Al Fajr Scents, ${product.fragrance_family} perfume Pakistan, ${
+          product.gender === 'men'
+            ? "best men's perfume in Pakistan"
+            : product.gender === 'women'
+              ? "best women's perfume in Pakistan"
+              : 'unisex fragrances Pakistan'
+        }, long lasting Eau de Parfum Pakistan, 50ml Eau de Parfum Pakistan, buy perfumes online Pakistan cash on delivery`}
         canonicalPath={`/products/${product.slug}`}
         ogImage={activeImg?.image_url}
+        ogType="product"
         jsonLd={jsonLd}
       />
 
