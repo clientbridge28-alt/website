@@ -338,7 +338,7 @@ function seedInitialData(): void {
         subtitle: 'Sunlit coastal clarity & sea salt freshness',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 6500,
+        price_pkr: 4500,
         stock_quantity: 18,
         fragrance_family: 'Oceanic Citrus',
         scent_profile: 'Crisp, Aquatic, Salted Citrus',
@@ -371,7 +371,7 @@ function seedInitialData(): void {
         subtitle: 'Deep pelagic reserve in presentation box',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 6800,
+        price_pkr: 4500,
         stock_quantity: 14,
         fragrance_family: 'Deep Aquatic',
         scent_profile: 'Deep, Marine, Aromatic',
@@ -416,7 +416,7 @@ function seedInitialData(): void {
         subtitle: 'Emerald mineral mist meets golden sunset amber',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7200,
+        price_pkr: 5000,
         stock_quantity: 20,
         fragrance_family: 'Emerald Aromatic Amber',
         scent_profile: 'Fresh Green, Golden, Radiant',
@@ -449,7 +449,7 @@ function seedInitialData(): void {
         subtitle: 'Smoked obsidian oud & dark incense warmth',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7800,
+        price_pkr: 3200,
         stock_quantity: 15,
         fragrance_family: 'Smoky Woody Amber',
         scent_profile: 'Smoky, Resinous, Commanding',
@@ -482,7 +482,7 @@ function seedInitialData(): void {
         subtitle: 'Understated obsidian smoke & resinous calm',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7500,
+        price_pkr: 4500,
         stock_quantity: 16,
         fragrance_family: 'Dark Woody Musk',
         scent_profile: 'Nocturnal, Smooth, Velvety',
@@ -515,7 +515,7 @@ function seedInitialData(): void {
         subtitle: 'Midnight sapphire rose & gilded velvet box',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7000,
+        price_pkr: 4500,
         stock_quantity: 22,
         fragrance_family: 'Velvet Floral Amber',
         scent_profile: 'Romantic, Poised, Luminous Floral',
@@ -560,7 +560,7 @@ function seedInitialData(): void {
         subtitle: 'Spiced emerald-amber glow with gilded dome',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7400,
+        price_pkr: 3200,
         stock_quantity: 12,
         fragrance_family: 'Oriental Amber Spice',
         scent_profile: 'Warm, Spiced, Regal',
@@ -593,7 +593,7 @@ function seedInitialData(): void {
         subtitle: 'Tailored frosted olive, leather & vetiver',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7200,
+        price_pkr: 4800,
         stock_quantity: 14,
         fragrance_family: 'Woody Leather',
         scent_profile: 'Tailored, Crisp, Leathered',
@@ -626,7 +626,7 @@ function seedInitialData(): void {
         subtitle: 'Liquid amber reserve in collector presentation box',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7600,
+        price_pkr: 4500,
         stock_quantity: 10,
         fragrance_family: 'Pure Amber Honeyed Wood',
         scent_profile: 'Honeyed, Resinous, Golden',
@@ -665,7 +665,7 @@ function seedInitialData(): void {
         subtitle: 'Crisp blue sapphire woods & smoked oud clarity',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7900,
+        price_pkr: 4500,
         stock_quantity: 14,
         fragrance_family: 'Modern Woody Oud',
         scent_profile: 'Crisp, Woody, Aristocratic',
@@ -698,7 +698,7 @@ function seedInitialData(): void {
         subtitle: 'Royal cobalt rose petals & golden citrus musk',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7100,
+        price_pkr: 4500,
         stock_quantity: 16,
         fragrance_family: 'Luminous Floral Musk',
         scent_profile: 'Radiant, Floral, Poised',
@@ -731,7 +731,7 @@ function seedInitialData(): void {
         subtitle: 'Kinetic frosted sage citrus, mint & clean woods',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 6600,
+        price_pkr: 5000,
         stock_quantity: 19,
         fragrance_family: 'Aromatic Citrus Sport',
         scent_profile: 'Energetic, Crisp, Clean',
@@ -764,7 +764,7 @@ function seedInitialData(): void {
         subtitle: 'Golden amber prism topped with polished brass dome',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7400,
+        price_pkr: 3500,
         stock_quantity: 15,
         fragrance_family: 'Warm Amber Musk',
         scent_profile: 'Luminous, Warm, Intimate',
@@ -797,7 +797,7 @@ function seedInitialData(): void {
         subtitle: 'Emerald-spiced saffron, blood orange & golden woods',
         concentration: 'Eau de Parfum',
         size_ml: 50,
-        price_pkr: 7700,
+        price_pkr: 5000,
         stock_quantity: 13,
         fragrance_family: 'Spiced Citrus Amber',
         scent_profile: 'Bold, Regal, Expressive',
@@ -1012,7 +1012,7 @@ function syncStudioCatalogMedia(): void {
       name: 'Oud X',
       slug: 'oud-x',
       subtitle: 'Crisp blue sapphire woods & smoked oud clarity',
-      price_pkr: 7900,
+      price_pkr: 4500,
       stock_quantity: 14,
       fragrance_family: 'Modern Woody Oud',
       scent_profile: 'Crisp, Woody, Aristocratic',
@@ -1033,7 +1033,7 @@ function syncStudioCatalogMedia(): void {
       name: 'Sabaya Rose',
       slug: 'sabaya-rose',
       subtitle: 'Royal cobalt rose petals & golden citrus musk',
-      price_pkr: 7100,
+      price_pkr: 4500,
       stock_quantity: 16,
       fragrance_family: 'Luminous Floral Musk',
       scent_profile: 'Radiant, Floral, Poised',
@@ -1054,7 +1054,7 @@ function syncStudioCatalogMedia(): void {
       name: 'Pure Sport',
       slug: 'pure-sport',
       subtitle: 'Kinetic frosted sage citrus, mint & clean woods',
-      price_pkr: 6600,
+      price_pkr: 5000,
       stock_quantity: 19,
       fragrance_family: 'Aromatic Citrus Sport',
       scent_profile: 'Energetic, Crisp, Clean',
@@ -1075,7 +1075,7 @@ function syncStudioCatalogMedia(): void {
       name: 'Pure Aura',
       slug: 'pure-aura',
       subtitle: 'Golden amber prism topped with polished brass dome',
-      price_pkr: 7400,
+      price_pkr: 3500,
       stock_quantity: 15,
       fragrance_family: 'Warm Amber Musk',
       scent_profile: 'Luminous, Warm, Intimate',
@@ -1096,7 +1096,7 @@ function syncStudioCatalogMedia(): void {
       name: 'Red Signature',
       slug: 'red-signature',
       subtitle: 'Emerald-spiced saffron, blood orange & golden woods',
-      price_pkr: 7700,
+      price_pkr: 5000,
       stock_quantity: 13,
       fragrance_family: 'Spiced Citrus Amber',
       scent_profile: 'Bold, Regal, Expressive',
@@ -1116,19 +1116,36 @@ function syncStudioCatalogMedia(): void {
 
   const genderBySlug: Record<string, 'men' | 'women' | 'unisex'> = {
     'pure-sport': 'men',
-    'shadow-x': 'men',
     gentlemen: 'men',
     'oud-x': 'men',
-    'blu-sea': 'men',
-    'blu-mare': 'women',
+    'midnight-aura': 'men',
+    'golden-drop': 'men',
     'rose-whisper': 'women',
+    'blu-mare': 'women',
     'sabaya-rose': 'women',
-    'silver-coast': 'unisex',
     qamrah: 'unisex',
+    'shadow-x': 'unisex',
     'pure-aura': 'unisex',
-    'midnight-aura': 'unisex',
-    'golden-drop': 'unisex',
+    'blu-sea': 'unisex',
+    'silver-coast': 'unisex',
     'red-signature': 'unisex',
+  };
+
+  const priceBySlug: Record<string, number> = {
+    'pure-sport': 5000,
+    gentlemen: 4800,
+    'oud-x': 4500,
+    'midnight-aura': 4500,
+    'golden-drop': 4500,
+    'rose-whisper': 4500,
+    'blu-mare': 4500,
+    'sabaya-rose': 4500,
+    qamrah: 3200,
+    'shadow-x': 3200,
+    'pure-aura': 3500,
+    'blu-sea': 4500,
+    'silver-coast': 5000,
+    'red-signature': 5000,
   };
 
   const trioBoxBySlug: Record<string, { url: string; alt: string }> = {
@@ -1258,8 +1275,25 @@ function syncStudioCatalogMedia(): void {
     }
 
     // Ensure gender + trio collection view images are set on all matching products
-    for (const [slug, targetGender] of Object.entries(genderBySlug)) {
-      db.prepare('UPDATE products SET gender = ? WHERE slug = ?').run(targetGender, slug);
+    const pricingApplied = db
+      .prepare("SELECT value FROM store_settings WHERE key = 'catalog_v2_pricing_applied'")
+      .get() as { value: string } | undefined;
+
+    if (!pricingApplied) {
+      for (const [slug, targetGender] of Object.entries(genderBySlug)) {
+        const targetPrice = priceBySlug[slug];
+        if (typeof targetPrice === 'number') {
+          db.prepare(
+            "UPDATE products SET gender = ?, price_pkr = ?, compare_at_price_pkr = NULL, updated_at = datetime('now') WHERE slug = ?"
+          ).run(targetGender, targetPrice, slug);
+        } else {
+          db.prepare('UPDATE products SET gender = ? WHERE slug = ?').run(targetGender, slug);
+        }
+      }
+      db.prepare(
+        `INSERT INTO store_settings (key, value, updated_at) VALUES ('catalog_v2_pricing_applied', '1', datetime('now'))
+         ON CONFLICT(key) DO UPDATE SET value = '1', updated_at = datetime('now')`
+      ).run();
     }
     for (const [slug, trio] of Object.entries(trioBoxBySlug)) {
       const prod = db.prepare('SELECT id FROM products WHERE slug = ?').get(slug) as { id: number } | undefined;

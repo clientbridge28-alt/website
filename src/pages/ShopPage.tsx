@@ -24,7 +24,7 @@ const GENDER_SPOTLIGHTS: Record<
     title: 'Crafted For Men',
     description:
       'Structured citrus clarity, smoked agarwood depth, and tailored leather poise—50ml Eau de Parfum extracts built for commanding presence.',
-    featuredScents: 'Pure Sport · Shadow X · Gentlemen · Oud X · Blu Sea',
+    featuredScents: 'Pure Sport · Gentlemen · Oud X · Midnight Aura · Golden Drop',
     boxImage: '/assets/aistudio/file_00000000c48881fab5888950105d9fb5_c04e57fe.png',
     boxAlt: "Al Fajr Scents Men's Collection featuring Pure Sport, Shadow X, and Gentlemen with black gilded box",
     bgClass: 'bg-[#121110] text-white',
@@ -35,7 +35,7 @@ const GENDER_SPOTLIGHTS: Record<
     title: 'Crafted For Women',
     description:
       'Luminous sapphire florals, cool coastal rose petals, and soft velvet musk—poised 50ml Eau de Parfum signatures inside our gilded calligraphy box.',
-    featuredScents: 'Blu Mare · Rose Whisper · Sabaya Rose',
+    featuredScents: 'Rose Whisper · Blu Mare · Sabaya Rose',
     boxImage: '/assets/aistudio/file_000000003e4c82099c6a6a168954e730_4d8165e2.png',
     boxAlt: "Al Fajr Scents Women's Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose with black gilded box",
     bgClass: 'bg-[#0B1A33] text-white',
@@ -46,7 +46,7 @@ const GENDER_SPOTLIGHTS: Record<
     title: 'Unisex Collection',
     description:
       'Emerald mineral greens, spiced golden amber, and nocturnal resinous warmth—versatile 50ml Eau de Parfum compositions designed to be worn by anyone.',
-    featuredScents: 'Silver Coast · Qamrah · Pure Aura · Midnight Aura · Golden Drop · Red Signature',
+    featuredScents: 'Qamrah · Shadow X · Pure Aura · Blu Sea · Silver Coast · Red Signature',
     boxImage: '/assets/aistudio/file_00000000e0488208bd287c2be2ae862e_49d8e28c.png',
     boxAlt: 'Al Fajr Scents Unisex Reserve featuring Qamrah, Silver Coast, and Pure Aura with black gilded box',
     bgClass: 'bg-[#F4EFE6] text-[#10100E]',
@@ -119,27 +119,27 @@ export function ShopPage() {
     men: {
       title: "Best Men's Perfumes in Pakistan — 50ml Eau de Parfum | Al Fajr Scents",
       description:
-        "Shop the best long lasting men's perfumes in Pakistan at Al Fajr Scents. Discover Oud X, Shadow X, Gentlemen, Pure Sport & Blu Sea 50ml Eau de Parfum with Cash on Delivery.",
+        "Shop the best long lasting men's perfumes in Pakistan at Al Fajr Scents. Discover Pure Sport, Gentlemen, Oud X, Midnight Aura & Golden Drop 50ml Eau de Parfum with Cash on Delivery.",
       keywords:
-        "best men's perfume in Pakistan, men's oud perfume Pakistan, long lasting men Eau de Parfum Pakistan, Oud X, Shadow X, Gentlemen, Pure Sport, buy perfumes online Pakistan cash on delivery",
+        "best men's perfume in Pakistan, men's oud perfume Pakistan, long lasting men Eau de Parfum Pakistan, Pure Sport, Gentlemen, Oud X, Midnight Aura, Golden Drop, buy perfumes online Pakistan cash on delivery",
       canonicalPath: '/shop?gender=men',
       ogImage: GENDER_SPOTLIGHTS.men.boxImage,
     },
     women: {
       title: "Best Women's Perfumes in Pakistan — 50ml Eau de Parfum | Al Fajr Scents",
       description:
-        "Explore luxury women's perfumes in Pakistan at Al Fajr Scents. Long lasting 50ml floral & fresh Eau de Parfum including Blu Mare, Rose Whisper & Sabaya Rose.",
+        "Explore luxury women's perfumes in Pakistan at Al Fajr Scents. Long lasting 50ml floral & fresh Eau de Parfum including Rose Whisper, Blu Mare & Sabaya Rose.",
       keywords:
-        "best women's perfume in Pakistan, luxury perfumes for women Pakistan, long lasting floral perfume Pakistan, Blu Mare, Rose Whisper, Sabaya Rose, Al Fajr Scents",
+        "best women's perfume in Pakistan, luxury perfumes for women Pakistan, long lasting floral perfume Pakistan, Rose Whisper, Blu Mare, Sabaya Rose, Al Fajr Scents",
       canonicalPath: '/shop?gender=women',
       ogImage: GENDER_SPOTLIGHTS.women.boxImage,
     },
     unisex: {
       title: 'Unisex Perfumes & Oud Fragrances in Pakistan | Al Fajr Scents',
       description:
-        'Shop long lasting unisex fragrances in Pakistan. Explore Silver Coast, Qamrah, Midnight Aura, Golden Drop, Pure Aura & Red Signature 50ml Eau de Parfum.',
+        'Shop long lasting unisex fragrances in Pakistan. Explore Qamrah, Shadow X, Pure Aura, Blu Sea, Silver Coast & Red Signature 50ml Eau de Parfum.',
       keywords:
-        'unisex fragrances Pakistan, oud perfume Pakistan, amber spiced perfume Pakistan, Silver Coast, Qamrah, Midnight Aura, Golden Drop, 50ml Eau de Parfum Pakistan',
+        'unisex fragrances Pakistan, oud perfume Pakistan, amber spiced perfume Pakistan, Qamrah, Shadow X, Pure Aura, Blu Sea, Silver Coast, Red Signature, 50ml Eau de Parfum Pakistan',
       canonicalPath: '/shop?gender=unisex',
       ogImage: GENDER_SPOTLIGHTS.unisex.boxImage,
     },
