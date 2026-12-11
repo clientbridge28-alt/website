@@ -445,6 +445,7 @@ export function AdminDashboardPage() {
                   is_visible: 1,
                   is_featured: 0,
                   is_verified_data: 1,
+                  gender: 'unisex',
                   images: [],
                 })
               }
@@ -588,6 +589,23 @@ export function AdminDashboardPage() {
                   {categories.map((c) => (
                     <option key={c.id} value={c.id}>{c.name}</option>
                   ))}
+                </select>
+              </div>
+              <div>
+                <label className="text-xs uppercase text-[#302018]">Collection (Men / Women / Unisex)</label>
+                <select
+                  value={editingProduct.gender || 'unisex'}
+                  onChange={(e) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      gender: e.target.value as 'men' | 'women' | 'unisex',
+                    })
+                  }
+                  className="mt-1 w-full border border-[#10100E]/20 bg-white px-3 py-2"
+                >
+                  <option value="men">Men</option>
+                  <option value="women">Women</option>
+                  <option value="unisex">Unisex</option>
                 </select>
               </div>
               <div className="sm:col-span-2">

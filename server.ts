@@ -264,6 +264,7 @@ app.get('/api/storefront', (_req, res) => {
 app.get('/api/products', (req, res) => {
   const q = sanitizeText(req.query.q, 100);
   const category = sanitizeText(req.query.category, 60);
+  const gender = sanitizeText(req.query.gender, 20).toLowerCase();
   const family = sanitizeText(req.query.family, 60);
   const inStockOnly = req.query.inStock === 'true';
   const minPrice = Number(req.query.minPrice || 0);
@@ -286,6 +287,10 @@ app.get('/api/products', (req, res) => {
   if (category && category !== 'all') {
     sql += ` AND c.slug = ?`;
     params.push(category);
+  }
+  if (gender && ['men', 'women', 'unisex'].includes(gender)) {
+    sql += ` AND LOWER(p.gender) = ?`;
+    params.push(gender);
   }
   if (family && family !== 'all') {
     sql += ` AND LOWER(p.fragrance_family) LIKE ?`;
@@ -1077,8 +1082,8 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
           `INSERT INTO products (
             category_id, name, slug, subtitle, concentration, size_ml, price_pkr, stock_quantity,
             fragrance_family, scent_profile, top_notes, heart_notes, base_notes, longevity_claim,
-            accent_color, description, story, seo_title, seo_description, is_visible, is_featured, is_verified_data
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+            accent_color, description, story, seo_title, seo_description, is_visible, is_featured, is_verified_data, gender
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .run(
           body.category_id ? Number(body.category_id) : null,
@@ -1102,7 +1107,10 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
           sanitizeText(body.seo_description, 300),
           body.is_visible ? 1 : 0,
           body.is_featured ? 1 : 0,
-          body.is_verified_data ? 1 : 0
+          body.is_verified_data ? 1 : 0,
+          ['men', 'women', 'unisex'].includes(String(body.gender || '').toLowerCase())
+            ? String(body.gender).toLowerCase()
+            : 'unisex'
         );
 
       const id = Number(info.lastInsertRowid);
@@ -1141,7 +1149,7 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
           price_pkr = ?, stock_quantity = ?, fragrance_family = ?, scent_profile = ?,
           top_notes = ?, heart_notes = ?, base_notes = ?, longevity_claim = ?, accent_color = ?,
           description = ?, story = ?, seo_title = ?, seo_description = ?,
-          is_visible = ?, is_featured = ?, is_verified_data = ?, updated_at = datetime('now')
+          is_visible = ?, is_featured = ?, is_verified_data = ?, gender = ?, updated_at = datetime('now')
          WHERE id = ?`
       ).run(
         body.category_id ? Number(body.category_id) : null,
@@ -1166,6 +1174,9 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
         body.is_visible ? 1 : 0,
         body.is_featured ? 1 : 0,
         body.is_verified_data ? 1 : 0,
+        ['men', 'women', 'unisex'].includes(String(body.gender || '').toLowerCase())
+          ? String(body.gender).toLowerCase()
+          : 'unisex',
         id
       );
 

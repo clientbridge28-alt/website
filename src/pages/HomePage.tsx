@@ -21,10 +21,44 @@ import type { JournalArticle, Product } from '../types';
 
 const HERO_SLIDES = [
   { id: 'signature-house', label: 'Signature Collection', isLight: false },
-  { id: 'qamrah-launch', label: 'Qamrah', isLight: false },
-  { id: 'shadow-x-silence', label: 'Shadow X', isLight: true },
+  { id: 'men-collection', label: "Men's Collection", isLight: false },
+  { id: 'women-collection', label: "Women's Collection", isLight: false },
+  { id: 'unisex-collection', label: 'Unisex Reserve', isLight: true },
   { id: 'rose-whisper-coast', label: 'Rose Whisper', isLight: false },
 ] as const;
+
+const GENDER_COLLECTIONS = [
+  {
+    key: 'men',
+    eyebrow: 'For Him',
+    title: 'Men',
+    subtitle: 'Pure Sport · Shadow X · Gentlemen · Oud X',
+    description: 'Smoked cedarwood, crisp citrus sport energy, and tailored dark leather.',
+    image: '/assets/aistudio/file_00000000366881fa83092717d2c4306c_b35b60a2.png',
+    alt: 'Al Fajr Scents Men Collection featuring Pure Sport, Shadow, and Gentlemen 50ml bottles',
+    to: '/shop?gender=men',
+  },
+  {
+    key: 'women',
+    eyebrow: 'For Her',
+    title: 'Women',
+    subtitle: 'Blu Mare · Rose Whisper · Sabaya Rose',
+    description: 'Luminous Damascus rose, cool sapphire petals, and sunlit coastal citrus.',
+    image: '/assets/aistudio/file_00000000019081fa99357fb4562da0fa_e9b52b74.png',
+    alt: 'Al Fajr Scents Women Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose 50ml bottles',
+    to: '/shop?gender=women',
+  },
+  {
+    key: 'unisex',
+    eyebrow: 'Shared Reserve',
+    title: 'Unisex',
+    subtitle: 'Silver Coast · Qamrah · Pure Aura',
+    description: 'Emerald aromatic greens, golden amber warmth, and spiced resinous depth.',
+    image: '/assets/aistudio/file_0000000026bc8211b1e3042dbb1e06e9_979bc848.png',
+    alt: 'Al Fajr Scents Unisex Reserve featuring Silver Coast, Qamrah, and Pure Aura 50ml bottles',
+    to: '/shop?gender=unisex',
+  },
+];
 
 const MARQUEE_ITEMS = [
   "Pakistan's Fine Fragrance House",
@@ -73,6 +107,7 @@ export function HomePage() {
   const [slideIdx, setSlideIdx] = useState(0);
   const [paused, setPaused] = useState(false);
   const [allProducts, setAllProducts] = useState<Product[]>([]);
+  const [activeGender, setActiveGender] = useState<'all' | 'men' | 'women' | 'unisex'>('all');
   const [activeCategory, setActiveCategory] = useState<string>('all');
   const [articles, setArticles] = useState<JournalArticle[]>([]);
   const featuredTrackRef = useRef<HTMLDivElement>(null);
@@ -103,10 +138,11 @@ export function HomePage() {
   const isLightSlide = activeSlide.isLight;
 
   const catalogSource = allProducts.length > 0 ? allProducts : featuredProducts;
-  const filteredCollection =
-    activeCategory === 'all'
-      ? catalogSource
-      : catalogSource.filter((p) => p.category_slug === activeCategory);
+  const filteredCollection = catalogSource.filter((p) => {
+    const matchesGender = activeGender === 'all' || (p.gender || 'unisex') === activeGender;
+    const matchesCategory = activeCategory === 'all' || p.category_slug === activeCategory;
+    return matchesGender && matchesCategory;
+  });
 
   const collectorReserve =
     bestSellers.length > 0
@@ -121,6 +157,13 @@ export function HomePage() {
     if (!ref.current) return;
     const step = Math.max(300, Math.round(ref.current.clientWidth * 0.75));
     ref.current.scrollBy({ left: dir === 'left' ? -step : step, behavior: 'smooth' });
+  };
+
+  const handleGenderTab = (g: 'all' | 'men' | 'women' | 'unisex') => {
+    setActiveGender(g);
+    if (featuredTrackRef.current) {
+      featuredTrackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+    }
   };
 
   const handleCategoryTab = (slug: string) => {
@@ -255,43 +298,43 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* SLIDE 2: QAMRAH — RESERVE EDITION */}
-            <div className="relative h-full w-full shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_40%,#132864_0%,#071238_60%,#040A20_100%)] text-[#FAF8F5]">
+            {/* SLIDE 2: MEN'S COLLECTION — PURE SPORT · SHADOW · GENTLEMEN */}
+            <div className="relative h-full w-full shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_40%,#2A261E_0%,#141311_65%,#0B0B09_100%)] text-[#FAF8F5]">
               <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-8 px-12 py-8 sm:grid-cols-12 sm:px-16 lg:px-20">
-                <div className="sm:col-span-7 max-w-lg">
-                  <div className="flex items-center gap-2.5 text-white">
-                    <BrandMonogram className="h-7 w-7 text-[#C6A46A] sm:h-9 sm:w-9" />
+                <div className="sm:col-span-5 max-w-lg text-center sm:text-left">
+                  <div className="inline-flex items-center gap-2 text-[#C6A46A]">
+                    <BrandMonogram className="h-6 w-6 text-[#C6A46A]" />
                     <span className="font-display text-xs tracking-[0.22em] uppercase text-[#F3DFB8] sm:text-sm">
-                      Al Fajr Scents
+                      For Him
                     </span>
                   </div>
-                  <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:mt-5 sm:text-6xl lg:text-7xl">
-                    Qamrah
+                  <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:mt-4 sm:text-5xl lg:text-6xl">
+                    Men&apos;s
                     <br />
-                    <span className="text-[#F3DFB8]">Reserve</span>
+                    <span className="text-[#F3DFB8]">Collection</span>
                   </h2>
-                  <p className="mt-3 max-w-md text-xs leading-relaxed text-[#F3E9DE]/90 sm:mt-4 sm:text-base">
-                    Warm spiced amber, roasted vanilla, and rich resinous woods inside our gilded matte-black 50ml presentation.
+                  <p className="mt-3 max-w-md mx-auto sm:mx-0 text-xs leading-relaxed text-[#F3E9DE]/90 sm:mt-4 sm:text-sm">
+                    Pure Sport, Shadow X, and Gentlemen — crisp aromatics, smoked agarwood, and tailored leather in 50ml Eau de Parfum.
                   </p>
-                  <div className="mt-5 sm:mt-7">
+                  <div className="mt-5 sm:mt-6">
                     <Link
-                      to="/products/qamrah"
-                      className="inline-flex min-h-[42px] items-center gap-2.5 rounded-md border border-white/55 bg-white/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-xs transition-colors hover:bg-white hover:text-[#071238]"
+                      to="/shop?gender=men"
+                      className="inline-flex min-h-[42px] items-center gap-2.5 rounded-md bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#10100E] shadow-lg transition-colors hover:bg-[#C6A46A]"
                     >
-                      Explore Qamrah
+                      Shop Men
                       <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
 
-                <div className="hidden sm:flex sm:col-span-5 justify-end">
+                <div className="hidden sm:flex sm:col-span-7 justify-end">
                   <Link
-                    to="/products/qamrah"
-                    className="group relative aspect-[3/4] w-full max-w-[330px] lg:max-w-[370px] overflow-hidden rounded-2xl border border-[#C6A46A]/45 bg-[#0D101B] shadow-2xl"
+                    to="/shop?gender=men"
+                    className="group relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#C6A46A]/45 bg-[#10100E] shadow-2xl"
                   >
                     <img
-                      src="/assets/aistudio/file_000000009efc82118177def5d7d9949d_c8844d12.png"
-                      alt="Al Fajr Scents Qamrah Eau de Parfum 50ml studio bottle and gilded presentation box"
+                      src="/assets/aistudio/file_00000000c48881fab5888950105d9fb5_c04e57fe.png"
+                      alt="Al Fajr Scents Men's Collection featuring Pure Sport, Shadow X, and Gentlemen with black gilded box"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
@@ -300,36 +343,83 @@ export function HomePage() {
               </div>
             </div>
 
-            {/* SLIDE 3: SHADOW X — CARVED FROM SILENCE */}
+            {/* SLIDE 3: WOMEN'S COLLECTION — BLU MARE · ROSE WHISPER · SABAYA ROSE */}
+            <div className="relative h-full w-full shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_75%_40%,#142D58_0%,#091630_62%,#040B1A_100%)] text-[#FAF8F5]">
+              <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-8 px-12 py-8 sm:grid-cols-12 sm:px-16 lg:px-20">
+                <div className="sm:col-span-5 max-w-lg text-center sm:text-left">
+                  <div className="inline-flex items-center gap-2 text-[#C6A46A]">
+                    <BrandMonogram className="h-6 w-6 text-[#C6A46A]" />
+                    <span className="font-display text-xs tracking-[0.22em] uppercase text-[#F3DFB8] sm:text-sm">
+                      For Her
+                    </span>
+                  </div>
+                  <h2 className="mt-3 font-display text-4xl font-bold uppercase leading-[0.95] tracking-[0.02em] text-white sm:mt-4 sm:text-5xl lg:text-6xl">
+                    Women&apos;s
+                    <br />
+                    <span className="text-[#F3DFB8]">Collection</span>
+                  </h2>
+                  <p className="mt-3 max-w-md mx-auto sm:mx-0 text-xs leading-relaxed text-[#F3E9DE]/90 sm:mt-4 sm:text-sm">
+                    Blu Mare, Rose Whisper, and Sabaya Rose — sapphire coastal mist, Damascus rose petals, and delicate cashmere warmth.
+                  </p>
+                  <div className="mt-5 sm:mt-6">
+                    <Link
+                      to="/shop?gender=women"
+                      className="inline-flex min-h-[42px] items-center gap-2.5 rounded-md bg-white px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#091630] shadow-lg transition-colors hover:bg-[#C6A46A]"
+                    >
+                      Shop Women
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                <div className="hidden sm:flex sm:col-span-7 justify-end">
+                  <Link
+                    to="/shop?gender=women"
+                    className="group relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#C6A46A]/45 bg-[#091630] shadow-2xl"
+                  >
+                    <img
+                      src="/assets/aistudio/file_000000003e4c82099c6a6a168954e730_4d8165e2.png"
+                      alt="Al Fajr Scents Women's Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose with black gilded box"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </div>
+
+            {/* SLIDE 4: UNISEX RESERVE — SILVER COAST · QAMRAH · PURE AURA */}
             <div className="relative h-full w-full shrink-0 overflow-hidden bg-[#F6F5F0] text-[#141412]">
               <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-8 px-12 py-8 sm:grid-cols-12 sm:px-16 lg:px-20">
-                <div className="sm:col-span-6 text-center sm:text-left">
+                <div className="sm:col-span-5 text-center sm:text-left">
                   <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6826]">
-                    Woody &amp; Smoky Extract
+                    Shared Reserve
                   </p>
-                  <h2 className="mt-2 font-display text-4xl font-normal uppercase tracking-[0.12em] leading-none text-[#141412] sm:text-5xl lg:text-[62px]">
-                    Shadow X
+                  <h2 className="mt-2 font-display text-4xl font-bold uppercase tracking-[0.04em] leading-[0.95] text-[#141412] sm:text-5xl lg:text-6xl">
+                    Unisex
+                    <br />
+                    <span className="text-[#8A6826]">Reserve</span>
                   </h2>
-                  <p className="mt-3 max-w-md mx-auto sm:mx-0 text-xs tracking-[0.04em] text-[#282824] sm:text-base">
-                    An eau de parfum carved from silence — smoked oud resin, dark cedarwood, and velvety amber.
+                  <p className="mt-3 max-w-md mx-auto sm:mx-0 text-xs tracking-[0.03em] text-[#282824] sm:text-sm">
+                    Qamrah, Silver Coast, and Pure Aura — emerald citrus mist and spiced golden amber balanced for both him and her.
                   </p>
                   <Link
-                    to="/products/shadow-x"
+                    to="/shop?gender=unisex"
                     className="mt-5 inline-flex min-h-[42px] items-center gap-2 rounded-md bg-[#141412] px-7 py-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#FAF8F5] transition-colors hover:bg-[#8A6826]"
                   >
-                    Discover Now
+                    Shop Unisex
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
 
-                <div className="hidden sm:flex sm:col-span-6 justify-end">
+                <div className="hidden sm:flex sm:col-span-7 justify-end">
                   <Link
-                    to="/products/shadow-x"
-                    className="group relative aspect-[3/4] w-full max-w-[330px] lg:max-w-[370px] overflow-hidden rounded-2xl border border-[#10100E]/12 bg-[#ECEAE2] shadow-xl"
+                    to="/shop?gender=unisex"
+                    className="group relative aspect-[4/3] w-full max-w-[520px] overflow-hidden rounded-2xl border border-[#10100E]/12 bg-[#ECEAE2] shadow-xl"
                   >
                     <img
-                      src="/assets/aistudio/file_00000000b3b08207ba0bac05854c64ff_b82061ac.png"
-                      alt="Al Fajr Scents Shadow X 50ml Eau de Parfum studio bottle and gilded presentation box"
+                      src="/assets/aistudio/file_00000000e0488208bd287c2be2ae862e_49d8e28c.png"
+                      alt="Al Fajr Scents Unisex Reserve featuring Qamrah, Silver Coast, and Pure Aura with black gilded box"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
@@ -409,7 +499,7 @@ export function HomePage() {
       </section>
 
       {/* 02 — CONTINUOUS BLACK MARQUEE BAR */}
-      <div className="overflow-hidden bg-[#0B0B0B] py-3 text-white border-y border-white/10">
+      <div className="flex h-[34.7894px] w-[885.889px] items-center overflow-hidden bg-[#0B0B0B] text-white border-y border-white/10">
         <div className="animate-af-marquee items-center">
           {[0, 1].map((dup) => (
             <div key={dup} className="flex items-center gap-10 pr-10 shrink-0" aria-hidden={dup === 1}>
@@ -431,69 +521,110 @@ export function HomePage() {
             Featured Collection
           </h2>
 
-          {/* Interactive Filter Tabs */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => handleCategoryTab('all')}
-              className={`rounded-lg px-4 py-2 text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
-                activeCategory === 'all'
-                  ? 'bg-[#0B0B0B] text-white'
-                  : 'border border-[#10100E]/15 bg-white text-[#302018] hover:border-[#10100E]'
-              }`}
-            >
-              All Creations
-            </button>
-            {categories.map((cat) => (
+          {/* Interactive Collection & Olfactory Filter Tabs */}
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {[
+                { id: 'all', label: 'All Creations' },
+                { id: 'men', label: 'Men' },
+                { id: 'women', label: 'Women' },
+                { id: 'unisex', label: 'Unisex' },
+              ].map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => handleGenderTab(g.id as 'all' | 'men' | 'women' | 'unisex')}
+                  className={`rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors cursor-pointer whitespace-nowrap ${
+                    activeGender === g.id
+                      ? 'bg-[#8A6826] text-white'
+                      : 'border border-[#10100E]/15 bg-white text-[#302018] hover:border-[#10100E]'
+                  }`}
+                >
+                  {g.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <button
-                key={cat.id}
                 type="button"
-                onClick={() => handleCategoryTab(cat.slug)}
-                className={`rounded-lg px-4 py-2 text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
-                  activeCategory === cat.slug
+                onClick={() => handleCategoryTab('all')}
+                className={`rounded-lg px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
+                  activeCategory === 'all'
                     ? 'bg-[#0B0B0B] text-white'
-                    : 'border border-[#10100E]/15 bg-white text-[#302018] hover:border-[#10100E]'
+                    : 'border border-[#10100E]/12 bg-[#FAF8F5] text-[#302018] hover:border-[#10100E]'
                 }`}
               >
-                {cat.name}
+                All Notes
               </button>
-            ))}
+              {categories.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  onClick={() => handleCategoryTab(cat.slug)}
+                  className={`rounded-lg px-3.5 py-1.5 text-xs font-medium tracking-wide transition-colors cursor-pointer whitespace-nowrap ${
+                    activeCategory === cat.slug
+                      ? 'bg-[#0B0B0B] text-white'
+                      : 'border border-[#10100E]/12 bg-[#FAF8F5] text-[#302018] hover:border-[#10100E]'
+                  }`}
+                >
+                  {cat.name}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
 
         {/* Horizontal Carousel Wrapper with Circular Side Arrows */}
         <div className="relative mt-10">
-          <button
-            type="button"
-            onClick={() => scrollTrack(featuredTrackRef, 'left')}
-            aria-label="Scroll featured collection left"
-            className="hidden sm:flex absolute -left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#10100E]/10 bg-white text-[#10100E] shadow-md transition-transform hover:scale-105 cursor-pointer"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-
-          <div
-            ref={featuredTrackRef}
-            className="no-scrollbar flex gap-5 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory"
-          >
-            {filteredCollection.map((product) => (
-              <div
-                key={product.id}
-                className="w-[76vw] max-w-[260px] shrink-0 snap-start sm:w-[238px] lg:w-[235px]"
+          {filteredCollection.length === 0 ? (
+            <div className="rounded-xl border border-[#10100E]/10 bg-[#FAF8F5] py-10 text-center">
+              <p className="font-display text-2xl text-[#10100E]">No matching editions in this combination</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveGender('all');
+                  setActiveCategory('all');
+                }}
+                className="mt-4 rounded-md bg-[#10100E] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-white hover:bg-[#8A6826] cursor-pointer"
               >
-                <ProductCard product={product} />
+                Show All Creations
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => scrollTrack(featuredTrackRef, 'left')}
+                aria-label="Scroll featured collection left"
+                className="hidden sm:flex absolute -left-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#10100E]/10 bg-white text-[#10100E] shadow-md transition-transform hover:scale-105 cursor-pointer"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+              <div
+                ref={featuredTrackRef}
+                className="no-scrollbar flex gap-5 overflow-x-auto scroll-smooth pb-2 snap-x snap-mandatory"
+              >
+                {filteredCollection.map((product) => (
+                  <div
+                    key={product.id}
+                    className="w-[76vw] max-w-[260px] shrink-0 snap-start sm:w-[238px] lg:w-[235px]"
+                  >
+                    <ProductCard product={product} />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
 
-          <button
-            type="button"
-            onClick={() => scrollTrack(featuredTrackRef, 'right')}
-            aria-label="Scroll featured collection right"
-            className="hidden sm:flex absolute -right-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#10100E]/10 bg-white text-[#10100E] shadow-md transition-transform hover:scale-105 cursor-pointer"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
+              <button
+                type="button"
+                onClick={() => scrollTrack(featuredTrackRef, 'right')}
+                aria-label="Scroll featured collection right"
+                className="hidden sm:flex absolute -right-3 top-1/2 z-10 h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#10100E]/10 bg-white text-[#10100E] shadow-md transition-transform hover:scale-105 cursor-pointer"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </>
+          )}
         </div>
       </section>
 
@@ -513,10 +644,7 @@ export function HomePage() {
           />
 
           <div className="relative z-10 max-w-xl">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#F3DFB8]">
-              Real fragrances. Lasting trail.
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
+            <h2 className="font-display text-3xl font-semibold leading-tight text-white sm:text-5xl">
               Crafted for Quiet Confidence Across Pakistan
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-white/85 sm:text-base">
@@ -532,6 +660,60 @@ export function HomePage() {
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* 04B — SHOP BY COLLECTION: MEN · WOMEN · UNISEX */}
+      <section className="mx-auto max-w-7xl px-4 pt-20 pb-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-3xl font-semibold text-[#10100E] sm:text-4xl">
+            Men · Women · Unisex
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#5C5750]">
+            Select your signature edition — distinct 50ml Eau de Parfum bottles grouped for him, for her, and shared amber-fresh reserve.
+          </p>
+        </div>
+
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
+          {GENDER_COLLECTIONS.map((col) => (
+            <Link
+              key={col.key}
+              to={col.to}
+              className="group relative aspect-[4/5] overflow-hidden rounded-2xl bg-[#10100E] shadow-md"
+            >
+              <img
+                src={col.image}
+                alt={col.alt}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-black/35"
+              />
+              <div className="absolute inset-x-0 top-0 p-6 text-white">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#F3DFB8]">
+                  {col.eyebrow}
+                </p>
+                <h3 className="mt-1 font-display text-3xl font-semibold text-white">
+                  {col.title}
+                </h3>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-6 text-white">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#F3DFB8]">
+                  {col.subtitle}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-white/85">
+                  {col.description}
+                </p>
+                <span className="mt-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                  Explore {col.title}
+                  <ArrowRight className="h-3.5 w-3.5 text-[#C6A46A] transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -661,7 +843,7 @@ export function HomePage() {
       </section>
 
       {/* 07 — 4-PILLAR HOUSE STANDARDS STRIP */}
-      <section className="border-y border-[#10100E]/8 bg-[#FAF8F5] py-12">
+      <section className="border-y border-[#10100E]/8 bg-[#FAF8F5] py-12 not-italic">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:px-8">
           {[
             {
@@ -706,10 +888,7 @@ export function HomePage() {
         <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-between gap-4 border-b border-[#10100E]/10 pb-6 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6826]">
-                {bestSellers.length > 0 ? 'Client Favorites' : 'The Reserve'}
-              </p>
-              <h2 className="mt-1.5 font-display text-3xl font-semibold text-[#10100E] sm:text-4xl">
+              <h2 className="font-display text-3xl font-semibold text-[#10100E] sm:text-4xl">
                 {bestSellers.length > 0 ? 'Most Ordered Creations' : 'Collector Signature Editions'}
               </h2>
             </div>
@@ -737,10 +916,7 @@ export function HomePage() {
           <div className="mb-20">
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6826]">
-                  Client Impressions
-                </p>
-                <h2 className="mt-1.5 font-display text-3xl font-semibold text-[#10100E] sm:text-4xl">
+                <h2 className="font-display text-3xl font-semibold text-[#10100E] sm:text-4xl">
                   Verified Customer Experiences
                 </h2>
               </div>
@@ -807,10 +983,7 @@ export function HomePage() {
             <div>
               <div className="flex flex-col justify-between gap-4 border-b border-[#10100E]/10 pb-6 sm:flex-row sm:items-end">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6826]">
-                    The Journal
-                  </p>
-                  <h2 className="mt-1.5 font-display text-3xl font-semibold text-[#10100E]">
+                  <h2 className="font-display text-3xl font-semibold text-[#10100E]">
                     Guides &amp; Scent Education
                   </h2>
                 </div>

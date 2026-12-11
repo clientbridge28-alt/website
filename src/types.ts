@@ -13,6 +13,7 @@ export interface Product {
   category_id: number | null;
   category_name?: string;
   category_slug?: string;
+  gender?: 'men' | 'women' | 'unisex';
   name: string;
   slug: string;
   subtitle: string;

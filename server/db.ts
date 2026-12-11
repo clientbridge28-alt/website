@@ -50,6 +50,7 @@ export function initDatabase(): void {
       is_visible INTEGER NOT NULL DEFAULT 1,
       is_featured INTEGER NOT NULL DEFAULT 0,
       is_verified_data INTEGER NOT NULL DEFAULT 0,
+      gender TEXT NOT NULL DEFAULT 'unisex',
       created_at TEXT NOT NULL DEFAULT (datetime('now')),
       updated_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
@@ -236,6 +237,12 @@ export function initDatabase(): void {
     CREATE INDEX IF NOT EXISTS idx_reviews_product ON reviews(product_id);
   `);
 
+  // Safe schema upgrade for existing databases missing products.gender
+  const cols = db.prepare('PRAGMA table_info(products)').all() as Array<{ name: string }>;
+  if (!cols.some((c) => c.name === 'gender')) {
+    db.exec("ALTER TABLE products ADD COLUMN gender TEXT NOT NULL DEFAULT 'unisex'");
+  }
+
   seedInitialData();
 }
 
@@ -261,10 +268,10 @@ function seedInitialData(): void {
       announcement_text: 'Complimentary shipping across Pakistan on orders above PKR 12,000 · Cash on Delivery & Bank Transfer',
       shipping_fee_pkr: '250',
       free_shipping_threshold_pkr: '12000',
-      contact_email: 'concierge@alfajrscents.pk',
+      contact_email: 'helloalfajrscents@gmail.com',
       contact_phone: '[Editable in Admin — Business Phone]',
       whatsapp_number: '',
-      business_address: '[Editable in Admin — Studio & Dispatch City, Pakistan]',
+      business_address: 'Malir, Karachi',
       bank_name: '[Editable in Admin — Bank Name]',
       bank_account_title: 'Al Fajr Scents',
       bank_iban: '[Editable in Admin — IBAN / Account Number]',
@@ -1107,6 +1114,62 @@ function syncStudioCatalogMedia(): void {
     },
   ];
 
+  const genderBySlug: Record<string, 'men' | 'women' | 'unisex'> = {
+    'pure-sport': 'men',
+    'shadow-x': 'men',
+    gentlemen: 'men',
+    'oud-x': 'men',
+    'blu-sea': 'men',
+    'blu-mare': 'women',
+    'rose-whisper': 'women',
+    'sabaya-rose': 'women',
+    'silver-coast': 'unisex',
+    qamrah: 'unisex',
+    'pure-aura': 'unisex',
+    'midnight-aura': 'unisex',
+    'golden-drop': 'unisex',
+    'red-signature': 'unisex',
+  };
+
+  const trioBoxBySlug: Record<string, { url: string; alt: string }> = {
+    'pure-sport': {
+      url: '/assets/aistudio/file_00000000c48881fab5888950105d9fb5_c04e57fe.png',
+      alt: "Al Fajr Scents Men's Collection featuring Pure Sport, Shadow X, and Gentlemen with gilded presentation box",
+    },
+    'shadow-x': {
+      url: '/assets/aistudio/file_00000000c48881fab5888950105d9fb5_c04e57fe.png',
+      alt: "Al Fajr Scents Men's Collection featuring Pure Sport, Shadow X, and Gentlemen with gilded presentation box",
+    },
+    gentlemen: {
+      url: '/assets/aistudio/file_00000000c48881fab5888950105d9fb5_c04e57fe.png',
+      alt: "Al Fajr Scents Men's Collection featuring Pure Sport, Shadow X, and Gentlemen with gilded presentation box",
+    },
+    'blu-mare': {
+      url: '/assets/aistudio/file_000000003e4c82099c6a6a168954e730_4d8165e2.png',
+      alt: "Al Fajr Scents Women's Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose with gilded presentation box",
+    },
+    'rose-whisper': {
+      url: '/assets/aistudio/file_000000003e4c82099c6a6a168954e730_4d8165e2.png',
+      alt: "Al Fajr Scents Women's Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose with gilded presentation box",
+    },
+    'sabaya-rose': {
+      url: '/assets/aistudio/file_000000003e4c82099c6a6a168954e730_4d8165e2.png',
+      alt: "Al Fajr Scents Women's Collection featuring Blu Mare, Rose Whisper, and Sabaya Rose with gilded presentation box",
+    },
+    'silver-coast': {
+      url: '/assets/aistudio/file_00000000e0488208bd287c2be2ae862e_49d8e28c.png',
+      alt: 'Al Fajr Scents Unisex Reserve featuring Qamrah, Silver Coast, and Pure Aura with gilded presentation box',
+    },
+    qamrah: {
+      url: '/assets/aistudio/file_00000000e0488208bd287c2be2ae862e_49d8e28c.png',
+      alt: 'Al Fajr Scents Unisex Reserve featuring Qamrah, Silver Coast, and Pure Aura with gilded presentation box',
+    },
+    'pure-aura': {
+      url: '/assets/aistudio/file_00000000e0488208bd287c2be2ae862e_49d8e28c.png',
+      alt: 'Al Fajr Scents Unisex Reserve featuring Qamrah, Silver Coast, and Pure Aura with gilded presentation box',
+    },
+  };
+
   const tx = db.transaction(() => {
     // 1. Replace legacy AI-styled images with new studio box-and-bottle shots while preserving physical camera photos and admin uploads
     for (const [slug, studio] of Object.entries(studioPrimaryBySlug)) {
@@ -1137,8 +1200,9 @@ function syncStudioCatalogMedia(): void {
         ).run(prod.id, studio.url, studio.alt, 'packshot');
       }
 
-      // Make sure all seeded products are featured in the collection
-      db.prepare('UPDATE products SET is_featured = 1 WHERE id = ?').run(prod.id);
+      // Make sure all seeded products are featured and carry accurate gender collection
+      const targetGender = genderBySlug[slug] || 'unisex';
+      db.prepare('UPDATE products SET is_featured = 1, gender = ? WHERE id = ?').run(targetGender, prod.id);
     }
 
     // Also add Rose Whisper's authentic physical photo as secondary if missing and keep Blu Sea / Golden Drop physical shots
@@ -1188,7 +1252,25 @@ function syncStudioCatalogMedia(): void {
           `${np.name} Eau de Parfum 50ml | Al Fajr Scents`,
           `Shop ${np.name} 50ml Eau de Parfum by Al Fajr Scents across Pakistan.`
         );
-        insertImg.run(Number(res.lastInsertRowid), np.image_url, np.alt_text);
+        const prodId = Number(res.lastInsertRowid);
+        insertImg.run(prodId, np.image_url, np.alt_text);
+      }
+    }
+
+    // Ensure gender + trio collection view images are set on all matching products
+    for (const [slug, targetGender] of Object.entries(genderBySlug)) {
+      db.prepare('UPDATE products SET gender = ? WHERE slug = ?').run(targetGender, slug);
+    }
+    for (const [slug, trio] of Object.entries(trioBoxBySlug)) {
+      const prod = db.prepare('SELECT id FROM products WHERE slug = ?').get(slug) as { id: number } | undefined;
+      if (!prod) continue;
+      const exists = db
+        .prepare('SELECT id FROM product_images WHERE product_id = ? AND image_url = ?')
+        .get(prod.id, trio.url);
+      if (!exists) {
+        db.prepare(
+          'INSERT INTO product_images (product_id, image_url, alt_text, shot_type, sort_order, is_primary) VALUES (?, ?, ?, ?, 2, 0)'
+        ).run(prod.id, trio.url, trio.alt, 'collection');
       }
     }
 
@@ -1205,6 +1287,14 @@ function syncStudioCatalogMedia(): void {
     for (const [oldUrl, newUrl] of Object.entries(journalCoverMap)) {
       updateCover.run(newUrl, oldUrl);
     }
+
+    // 4. Migrate default store contact email and location to verified business details
+    db.prepare(
+      "UPDATE store_settings SET value = 'helloalfajrscents@gmail.com', updated_at = datetime('now') WHERE key = 'contact_email' AND (value = 'concierge@alfajrscents.pk' OR TRIM(value) = '')"
+    ).run();
+    db.prepare(
+      "UPDATE store_settings SET value = 'Malir, Karachi', updated_at = datetime('now') WHERE key = 'business_address' AND (value LIKE '[%' OR value LIKE '%Nationwide Dispatch%' OR TRIM(value) = '')"
+    ).run();
   });
 
   tx();

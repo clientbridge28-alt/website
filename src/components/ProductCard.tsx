@@ -71,7 +71,7 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="flex flex-1 flex-col justify-between pt-3.5 px-1 pb-1">
         <div>
           <p className="text-[11px] uppercase tracking-[0.12em] text-[#7A746B]">
-            {product.fragrance_family}
+            {product.gender === 'men' ? 'Men' : product.gender === 'women' ? 'Women' : 'Unisex'} · {product.fragrance_family}
           </p>
           <Link to={`/products/${product.slug}`} className="mt-1 block">
             <h3 className="font-sans text-[15px] font-semibold leading-snug text-[#10100E] line-clamp-1 group-hover:text-[#8A6826] transition-colors">

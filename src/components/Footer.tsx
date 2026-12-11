@@ -55,12 +55,9 @@ export function Footer() {
         className="border-t border-[#10100E]/10 bg-[#F4EFE6] px-4 py-16 text-center text-[#10100E] sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6826]">
-            Stay Informed
-          </p>
           <h2
             id="footer-newsletter-heading"
-            className="mt-2 font-display text-3xl font-semibold text-[#10100E] sm:text-4xl"
+            className="font-display text-3xl font-semibold text-[#10100E] sm:text-4xl"
           >
             Be the First to Know
           </h2>
@@ -121,7 +118,7 @@ export function Footer() {
 
       {/* Main Obsidian Black Footer */}
       <div className="bg-[#0B0B0B] text-[#E6E1D8]">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 bg-[#0B0B0B] px-4 py-16 font-[Georgia] italic sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
               <BrandMonogram className="h-8 w-8 text-[#C6A46A]" />
@@ -135,14 +132,14 @@ export function Footer() {
             <div className="mt-6 space-y-2 text-xs text-white/75">
               <p className="flex items-center gap-2">
                 <Mail className="h-3.5 w-3.5 text-[#C6A46A] shrink-0" />
-                <span>{settings.contact_email || 'concierge@alfajrscents.pk'}</span>
+                <span>{settings.contact_email || 'helloalfajrscents@gmail.com'}</span>
               </p>
               <p className="flex items-center gap-2">
                 <MapPin className="h-3.5 w-3.5 text-[#C6A46A] shrink-0" />
                 <span>
                   {settings.business_address && !settings.business_address.startsWith('[')
                     ? settings.business_address
-                    : 'Lahore · Karachi · Islamabad · Nationwide Dispatch, Pakistan'}
+                    : 'Malir, Karachi'}
                 </span>
               </p>
             </div>
@@ -173,14 +170,14 @@ export function Footer() {
           </div>
 
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A46A]">Our Collection</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A46A]">Collections</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-              <li><Link to="/products/blu-mare" className="hover:text-white transition-colors">Blu Mare — 50ml EDP</Link></li>
-              <li><Link to="/products/silver-coast" className="hover:text-white transition-colors">Silver Coast — 50ml EDP</Link></li>
-              <li><Link to="/products/shadow-x" className="hover:text-white transition-colors">Shadow X — 50ml EDP</Link></li>
+              <li><Link to="/shop?gender=men" className="hover:text-white transition-colors">Men — Pure Sport · Shadow · Gentlemen</Link></li>
+              <li><Link to="/shop?gender=women" className="hover:text-white transition-colors">Women — Blu Mare · Rose Whisper · Sabaya Rose</Link></li>
+              <li><Link to="/shop?gender=unisex" className="hover:text-white transition-colors">Unisex — Silver Coast · Qamrah · Pure Aura</Link></li>
               <li><Link to="/products/oud-x" className="hover:text-white transition-colors">Oud X — 50ml EDP</Link></li>
-              <li><Link to="/products/qamrah" className="hover:text-white transition-colors">Qamrah — 50ml EDP</Link></li>
-              <li><Link to="/products/rose-whisper" className="hover:text-white transition-colors">Rose Whisper — 50ml EDP</Link></li>
+              <li><Link to="/products/midnight-aura" className="hover:text-white transition-colors">Midnight Aura — 50ml EDP</Link></li>
+              <li><Link to="/products/red-signature" className="hover:text-white transition-colors">Red Signature — 50ml EDP</Link></li>
             </ul>
           </div>
         </div>

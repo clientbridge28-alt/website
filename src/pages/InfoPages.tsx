@@ -108,7 +108,7 @@ export function ContactPage() {
         <div className="space-y-5 text-sm text-[#302018] md:col-span-5">
           <div>
             <p className="text-xs uppercase tracking-wider text-[#302018]/65">Concierge Email</p>
-            <p className="mt-1 font-medium text-[#10100E]">{settings.contact_email || 'concierge@alfajrscents.pk'}</p>
+            <p className="mt-1 font-medium text-[#10100E]">{settings.contact_email || 'helloalfajrscents@gmail.com'}</p>
           </div>
           {settings.contact_phone && !settings.contact_phone.startsWith('[') && (
             <div>

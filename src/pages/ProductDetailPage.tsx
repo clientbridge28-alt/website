@@ -143,6 +143,16 @@ export function ProductDetailPage() {
           <li><Link to="/" className="hover:text-[#10100E]">Home</Link></li>
           <li aria-hidden="true">/</li>
           <li><Link to="/shop" className="hover:text-[#10100E]">Shop</Link></li>
+          {product.gender && (
+            <>
+              <li aria-hidden="true">/</li>
+              <li>
+                <Link to={`/shop?gender=${product.gender}`} className="hover:text-[#10100E]">
+                  {product.gender === 'men' ? 'Men' : product.gender === 'women' ? 'Women' : 'Unisex'}
+                </Link>
+              </li>
+            </>
+          )}
           <li aria-hidden="true">/</li>
           <li className="text-[#10100E] font-medium">{product.name}</li>
         </ol>
@@ -196,7 +206,7 @@ export function ProductDetailPage() {
         <div className="lg:col-span-6">
           <div className="border-b border-[#10100E]/10 pb-6">
             <p className="text-xs uppercase tracking-[0.18em] text-[#302018]/75">
-              {product.fragrance_family} · {product.concentration} · {product.size_ml}ml
+              {product.gender === 'men' ? 'For Men' : product.gender === 'women' ? 'For Women' : 'Unisex'} · {product.fragrance_family} · {product.concentration} · {product.size_ml}ml
             </p>
             <h1 className="mt-2 font-display text-4xl font-normal text-[#10100E] sm:text-5xl">
               {product.name}

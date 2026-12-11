@@ -45,9 +45,11 @@ export function Header() {
 
   const navLinks = [
     { label: 'All Scents', to: '/shop' },
+    { label: 'Men', to: '/shop?gender=men' },
+    { label: 'Women', to: '/shop?gender=women' },
+    { label: 'Unisex', to: '/shop?gender=unisex' },
     { label: 'Scent Finder', to: '/discover' },
     { label: 'Our Story', to: '/our-story' },
-    { label: 'Journal', to: '/journal' },
     { label: 'Track Order', to: '/track-order' },
   ];
 
@@ -120,9 +122,9 @@ export function Header() {
                   <div className="grid grid-cols-3 gap-8 rounded-xl border border-[#10100E]/10 bg-white p-7 text-[#10100E] shadow-2xl">
                     <div>
                       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A6826]">
-                        Olfactory Families
+                        Collections
                       </p>
-                      <ul className="mt-3 space-y-2.5 text-sm">
+                      <ul className="mt-2.5 space-y-2 text-sm">
                         <li>
                           <Link
                             to="/shop"
@@ -131,6 +133,36 @@ export function Header() {
                           >
                             All 50ml Creations
                           </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/shop?gender=men"
+                            onClick={() => setMegaOpen(false)}
+                            className="font-medium text-[#10100E] hover:text-[#8A6826] transition-colors"
+                          >
+                            Men&apos;s Collection
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/shop?gender=women"
+                            onClick={() => setMegaOpen(false)}
+                            className="font-medium text-[#10100E] hover:text-[#8A6826] transition-colors"
+                          >
+                            Women&apos;s Collection
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/shop?gender=unisex"
+                            onClick={() => setMegaOpen(false)}
+                            className="font-medium text-[#10100E] hover:text-[#8A6826] transition-colors"
+                          >
+                            Unisex Reserve
+                          </Link>
+                        </li>
+                        <li className="pt-2 border-t border-[#10100E]/10 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A6826]">
+                          Olfactory Families
                         </li>
                         {categories.map((cat) => (
                           <li key={cat.id}>
@@ -233,11 +265,18 @@ export function Header() {
                             Red Signature
                           </Link>
                         </li>
-                        <li className="pt-2 border-t border-[#10100E]/10">
+                        <li className="pt-2 border-t border-[#10100E]/10 space-y-2">
+                          <Link
+                            to="/journal"
+                            onClick={() => setMegaOpen(false)}
+                            className="block text-[#302018]/85 hover:text-[#10100E] transition-colors"
+                          >
+                            Fragrance Journal
+                          </Link>
                           <Link
                             to="/discover"
                             onClick={() => setMegaOpen(false)}
-                            className="font-semibold text-[#8A6826] hover:text-[#10100E] transition-colors"
+                            className="block font-semibold text-[#8A6826] hover:text-[#10100E] transition-colors"
                           >
                             Take the Scent Quiz →
                           </Link>
@@ -250,7 +289,8 @@ export function Header() {
             </div>
 
             {navLinks.slice(1).map((link) => {
-              const active = location.pathname === link.to;
+              const currentFull = `${location.pathname}${location.search}`;
+              const active = link.to.includes('?') ? currentFull === link.to : location.pathname === link.to;
               return (
                 <Link
                   key={link.to}
