@@ -5,7 +5,7 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://alfajrscents.
 const DEFAULT_KEYWORDS =
   "Al Fajr Scents, luxury perfumes in Pakistan, long lasting Eau de Parfum Pakistan, 50ml Eau de Parfum Pakistan, best men's perfume in Pakistan, best women's perfume in Pakistan, oud perfume Pakistan, unisex fragrances Pakistan, buy perfumes online Pakistan cash on delivery";
 
-const DEFAULT_OG_IMAGE = '/assets/aistudio/Perfume_bottle_on_coastal_rocks_e51ea41c_2K_65088449.jpg';
+const DEFAULT_OG_IMAGE = '/assets/aistudio/Edit_perfume_images_background_a__a725130c_2K_647de7df.jpg';
 
 interface SEOHeadProps {
   title: string;

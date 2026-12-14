@@ -34,7 +34,7 @@ export function OrderConfirmationPage() {
       : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8">
       <SEOHead
         title={`Order ${orderNumber || ''} Confirmed | Al Fajr Scents`}
         description="Order confirmation and tracking details for your Al Fajr Scents purchase."
@@ -42,13 +42,13 @@ export function OrderConfirmationPage() {
         noIndex
       />
 
-      <div className="border border-[#10100E]/15 bg-[#FAF8F5] p-8 sm:p-12">
+      <div className="border border-[#10100E]/15 bg-[#FAF8F5] p-5 sm:p-12">
         <div className="flex items-center gap-3 text-[#153F35]">
           <CheckCircle2 className="h-7 w-7" />
           <span className="text-xs font-semibold uppercase tracking-[0.2em]">Order Recorded</span>
         </div>
 
-        <h1 className="mt-4 font-display text-4xl font-normal text-[#10100E]">
+        <h1 className="mt-4 font-display text-3xl sm:text-4xl font-normal text-[#10100E]">
           Thank You{order?.customer_name ? `, ${order.customer_name}` : ''}.
         </h1>
         <p className="mt-2 text-sm text-[#302018]/80">
@@ -103,10 +103,10 @@ export function OrderConfirmationPage() {
           </div>
         )}
 
-        <div className="mt-8 flex flex-wrap gap-3 border-t border-[#10100E]/10 pt-6">
+        <div className="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 border-t border-[#10100E]/10 pt-6">
           <Link
             to={`/track-order?orderNumber=${encodeURIComponent(orderNumber || '')}`}
-            className="inline-flex items-center gap-2 bg-[#10100E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018]"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#10100E] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018]"
           >
             <PackageSearch className="h-4 w-4 text-[#C6A46A]" />
             Track Order
@@ -117,7 +117,7 @@ export function OrderConfirmationPage() {
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-[#153F35] bg-[#153F35] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:opacity-90"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#153F35] bg-[#153F35] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:opacity-90"
             >
               <MessageSquare className="h-4 w-4" />
               Confirm via WhatsApp
@@ -126,7 +126,7 @@ export function OrderConfirmationPage() {
 
           <Link
             to="/shop"
-            className="inline-flex items-center border border-[#10100E]/25 px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#10100E] hover:border-[#10100E]"
+            className="inline-flex min-h-[44px] items-center justify-center border border-[#10100E]/25 px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#10100E] hover:border-[#10100E]"
           >
             Continue Browsing
           </Link>

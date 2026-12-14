@@ -114,7 +114,7 @@ function computeCartState(cartId: string) {
 
   const items = db
     .prepare(
-      `SELECT ci.product_id, ci.quantity, p.name, p.slug, p.concentration, p.size_ml, p.price_pkr, p.stock_quantity, p.accent_color,
+      `SELECT ci.product_id, ci.quantity, p.name, p.slug, p.concentration, p.size_ml, p.price_pkr, p.compare_at_price_pkr, p.stock_quantity, p.accent_color,
         (SELECT image_url FROM product_images WHERE product_id = p.id ORDER BY is_primary DESC, sort_order ASC LIMIT 1) as image_url
        FROM cart_items ci
        JOIN products p ON p.id = ci.product_id
@@ -128,6 +128,7 @@ function computeCartState(cartId: string) {
     concentration: string;
     size_ml: number;
     price_pkr: number;
+    compare_at_price_pkr: number | null;
     stock_quantity: number;
     accent_color: string;
     image_url: string | null;
@@ -1077,13 +1078,19 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
 
   try {
     const prodId = db.transaction(() => {
+      const compareAtRaw = body.compare_at_price_pkr;
+      const compareAtVal =
+        compareAtRaw !== undefined && compareAtRaw !== null && compareAtRaw !== '' && Number(compareAtRaw) > 0
+          ? Math.round(Number(compareAtRaw))
+          : null;
+
       const info = db
         .prepare(
           `INSERT INTO products (
-            category_id, name, slug, subtitle, concentration, size_ml, price_pkr, stock_quantity,
+            category_id, name, slug, subtitle, concentration, size_ml, price_pkr, compare_at_price_pkr, stock_quantity,
             fragrance_family, scent_profile, top_notes, heart_notes, base_notes, longevity_claim,
             accent_color, description, story, seo_title, seo_description, is_visible, is_featured, is_verified_data, gender
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
         )
         .run(
           body.category_id ? Number(body.category_id) : null,
@@ -1093,6 +1100,7 @@ app.post('/api/admin/products', requireAdmin, (req, res) => {
           sanitizeText(body.concentration, 60) || 'Eau de Parfum',
           Math.max(1, Number(body.size_ml || 50)),
           Math.max(0, Math.round(Number(body.price_pkr || 0))),
+          compareAtVal,
           Math.max(0, Math.round(Number(body.stock_quantity || 0))),
           sanitizeText(body.fragrance_family, 100),
           sanitizeText(body.scent_profile, 150),
@@ -1143,10 +1151,16 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
 
   try {
     db.transaction(() => {
+      const compareAtRaw = body.compare_at_price_pkr;
+      const compareAtVal =
+        compareAtRaw !== undefined && compareAtRaw !== null && compareAtRaw !== '' && Number(compareAtRaw) > 0
+          ? Math.round(Number(compareAtRaw))
+          : null;
+
       db.prepare(
         `UPDATE products SET
           category_id = ?, name = ?, slug = ?, subtitle = ?, concentration = ?, size_ml = ?,
-          price_pkr = ?, stock_quantity = ?, fragrance_family = ?, scent_profile = ?,
+          price_pkr = ?, compare_at_price_pkr = ?, stock_quantity = ?, fragrance_family = ?, scent_profile = ?,
           top_notes = ?, heart_notes = ?, base_notes = ?, longevity_claim = ?, accent_color = ?,
           description = ?, story = ?, seo_title = ?, seo_description = ?,
           is_visible = ?, is_featured = ?, is_verified_data = ?, gender = ?, updated_at = datetime('now')
@@ -1159,6 +1173,7 @@ app.put('/api/admin/products/:id', requireAdmin, (req, res) => {
         sanitizeText(body.concentration, 60) || 'Eau de Parfum',
         Math.max(1, Number(body.size_ml || 50)),
         Math.max(0, Math.round(Number(body.price_pkr || 0))),
+        compareAtVal,
         Math.max(0, Math.round(Number(body.stock_quantity || 0))),
         sanitizeText(body.fragrance_family, 100),
         sanitizeText(body.scent_profile, 150),
@@ -1518,24 +1533,29 @@ app.get('/api/merchant-feed.xml', (_req, res) => {
     slug: string;
     description: string;
     price_pkr: number;
+    compare_at_price_pkr: number | null;
     stock_quantity: number;
     image_url: string | null;
   }>;
 
   const itemsXml = rows
-    .map(
-      (p) => `<item>
+    .map((p) => {
+      const hasSale = typeof p.compare_at_price_pkr === 'number' && p.compare_at_price_pkr > p.price_pkr;
+      const priceLines = hasSale
+        ? `  <g:price>${p.compare_at_price_pkr} PKR</g:price>\n  <g:sale_price>${p.price_pkr} PKR</g:sale_price>`
+        : `  <g:price>${p.price_pkr} PKR</g:price>`;
+      return `<item>
   <g:id>${p.id}</g:id>
   <g:title><![CDATA[${p.name} Eau de Parfum 50ml]]></g:title>
   <g:description><![CDATA[${p.description}]]></g:description>
   <g:link>${escapeXml(`${CANONICAL_ORIGIN}/products/${p.slug}`)}</g:link>
   <g:image_link>${escapeXml(`${CANONICAL_ORIGIN}${p.image_url || ''}`)}</g:image_link>
   <g:availability>${p.stock_quantity > 0 ? 'in_stock' : 'out_of_stock'}</g:availability>
-  <g:price>${p.price_pkr} PKR</g:price>
+${priceLines}
   <g:brand>Al Fajr Scents</g:brand>
   <g:condition>new</g:condition>
-</item>`
-    )
+</item>`;
+    })
     .join('\n');
 
   res.type('application/xml').send(

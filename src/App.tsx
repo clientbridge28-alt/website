@@ -51,9 +51,9 @@ export default function App() {
     <StoreProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="flex min-h-screen flex-col bg-white text-[#10100E]">
+        <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#10100E]">
           <Header />
-          <main className="flex-1">
+          <main className="min-w-0 flex-1">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/shop" element={<ShopPage />} />

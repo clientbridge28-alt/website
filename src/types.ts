@@ -55,6 +55,7 @@ export interface CartItem {
   concentration: string;
   size_ml: number;
   price_pkr: number;
+  compare_at_price_pkr?: number | null;
   stock_quantity: number;
   accent_color: string;
   image_url: string | null;

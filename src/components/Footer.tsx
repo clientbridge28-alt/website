@@ -68,12 +68,12 @@ export function Footer() {
           <form
             onSubmit={handleSubscribe}
             noValidate
-            className="mx-auto mt-7 flex max-w-md items-center overflow-hidden rounded-lg border border-[#10100E]/15 bg-white shadow-xs focus-within:border-[#8A6826]"
+            className="mx-auto mt-7 flex w-full max-w-md items-center overflow-hidden rounded-lg border border-[#10100E]/15 bg-white shadow-xs focus-within:border-[#8A6826]"
           >
             <label htmlFor="footer-newsletter-email" className="sr-only">
               Email address for updates
             </label>
-            <Mail className="ml-4 h-4 w-4 text-[#7A746B] shrink-0" />
+            <Mail className="ml-3.5 sm:ml-4 h-4 w-4 text-[#7A746B] shrink-0" />
             <input
               id="footer-newsletter-email"
               type="email"
@@ -82,7 +82,7 @@ export function Footer() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter email address"
               autoComplete="email"
-              className="flex-1 bg-transparent px-3 py-3.5 text-sm text-[#10100E] placeholder:text-[#7A746B] focus:outline-none"
+              className="min-w-0 flex-1 bg-transparent px-3 py-3 text-base sm:py-3.5 sm:text-sm text-[#10100E] placeholder:text-[#7A746B] focus:outline-none"
             />
             <button
               type="submit"
@@ -118,11 +118,11 @@ export function Footer() {
 
       {/* Main Obsidian Black Footer */}
       <div className="bg-[#0B0B0B] text-[#E6E1D8]">
-        <div className="mx-auto grid max-w-7xl gap-10 bg-[#0B0B0B] px-4 py-16 font-[Georgia] italic sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-8 sm:gap-10 bg-[#0B0B0B] px-4 py-12 sm:py-16 font-[Georgia] italic sm:px-6 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-3">
-              <BrandMonogram className="h-8 w-8 text-[#C6A46A]" />
-              <span className="font-display text-2xl font-semibold tracking-[0.14em] uppercase text-white">
+              <BrandMonogram className="h-8 w-8 text-[#C6A46A] shrink-0" />
+              <span className="font-display text-xl sm:text-2xl font-semibold tracking-[0.14em] uppercase text-white">
                 Al Fajr Scents
               </span>
             </div>
@@ -130,7 +130,7 @@ export function Footer() {
               Fine Eau de Parfum creations crafted in Pakistan. Designed around natural warmth, enduring character, and signature matte-black presentation.
             </p>
             <div className="mt-6 space-y-2 text-xs text-white/75">
-              <p className="flex items-center gap-2">
+              <p className="flex items-center gap-2 break-all">
                 <Mail className="h-3.5 w-3.5 text-[#C6A46A] shrink-0" />
                 <span>{settings.contact_email || 'helloalfajrscents@gmail.com'}</span>
               </p>
@@ -172,9 +172,10 @@ export function Footer() {
           <div className="lg:col-span-3">
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#C6A46A]">Collections</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-white/75">
-              <li><Link to="/shop?gender=men" className="hover:text-white transition-colors">Men — Pure Sport · Shadow · Gentlemen</Link></li>
-              <li><Link to="/shop?gender=women" className="hover:text-white transition-colors">Women — Blu Mare · Rose Whisper · Sabaya Rose</Link></li>
-              <li><Link to="/shop?gender=unisex" className="hover:text-white transition-colors">Unisex — Silver Coast · Qamrah · Pure Aura</Link></li>
+              <li><Link to="/shop?gender=men" className="hover:text-white transition-colors">Men — Pure Sport · Gentlemen · Oud X</Link></li>
+              <li><Link to="/shop?gender=women" className="hover:text-white transition-colors">Women — Rose Whisper · Blu Mare · Sabaya Rose</Link></li>
+              <li><Link to="/shop?gender=unisex" className="hover:text-white transition-colors">Unisex — Qamrah · Shadow X · Silver Coast</Link></li>
+              <li><Link to="/shop?gender=bundles" className="text-[#F3DFB8] hover:text-white transition-colors">Perfume Bundles — 3 × 50ml Trio Sets</Link></li>
               <li><Link to="/products/oud-x" className="hover:text-white transition-colors">Oud X — 50ml EDP</Link></li>
               <li><Link to="/products/midnight-aura" className="hover:text-white transition-colors">Midnight Aura — 50ml EDP</Link></li>
               <li><Link to="/products/red-signature" className="hover:text-white transition-colors">Red Signature — 50ml EDP</Link></li>

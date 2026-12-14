@@ -122,17 +122,17 @@ export function ProductReviews({
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="mt-20 border-t border-[#10100E]/10 pt-14"
+      className="mt-14 sm:mt-20 border-t border-[#10100E]/10 pt-10 sm:pt-14"
     >
-      <div className="grid gap-12 lg:grid-cols-12">
+      <div className="grid gap-8 sm:gap-12 lg:grid-cols-12">
         {/* Left Column: Summary + Review List */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#10100E]/10 pb-6">
             <div>
               <p className="text-xs uppercase tracking-[0.18em] text-[#302018]/70">
                 Client Impressions
               </p>
-              <h2 id="reviews-heading" className="mt-1 font-display text-3xl text-[#10100E]">
+              <h2 id="reviews-heading" className="mt-1 font-display text-2xl sm:text-3xl text-[#10100E]">
                 Customer Reviews
               </h2>
             </div>
@@ -181,11 +181,11 @@ export function ProductReviews({
                 ))}
               </div>
 
-              <div className="flex flex-wrap items-center gap-1.5 pt-1" role="group" aria-label="Filter reviews by rating">
+              <div className="no-scrollbar flex flex-nowrap overflow-x-auto sm:flex-wrap items-center gap-1.5 pt-1" role="group" aria-label="Filter reviews by rating">
                 <button
                   type="button"
                   onClick={() => setFilterRating('all')}
-                  className={`px-3 py-1.5 text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`min-h-[38px] px-3 py-1.5 text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     filterRating === 'all'
                       ? 'bg-[#10100E] text-[#FAF8F5]'
                       : 'border border-[#10100E]/15 bg-[#FAF8F5] text-[#302018] hover:border-[#10100E]/40'
@@ -201,7 +201,7 @@ export function ProductReviews({
                       key={s}
                       type="button"
                       onClick={() => setFilterRating(s)}
-                      className={`px-3 py-1.5 text-xs tabular-nums transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`min-h-[38px] px-3 py-1.5 text-xs tabular-nums transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                         filterRating === s
                           ? 'bg-[#10100E] text-[#FAF8F5]'
                           : 'border border-[#10100E]/15 bg-[#FAF8F5] text-[#302018] hover:border-[#10100E]/40'
@@ -217,11 +217,11 @@ export function ProductReviews({
 
           {/* Review Cards */}
           {reviews.length === 0 ? (
-            <div className="mt-6 border border-[#10100E]/10 bg-[#FAF8F5] p-6 text-sm leading-relaxed text-[#302018]/80">
+            <div className="mt-6 border border-[#10100E]/10 bg-[#FAF8F5] p-5 sm:p-6 text-sm leading-relaxed text-[#302018]/80">
               No reviews have been shared for {productName} yet. Be the first to rate its scent profile, projection, and longevity using the form alongside.
             </div>
           ) : filteredReviews.length === 0 ? (
-            <div className="mt-6 border border-[#10100E]/10 bg-[#FAF8F5] p-6 text-sm text-[#302018]/80">
+            <div className="mt-6 border border-[#10100E]/10 bg-[#FAF8F5] p-5 sm:p-6 text-sm text-[#302018]/80">
               No {filterRating}-star reviews yet.{' '}
               <button
                 type="button"
@@ -235,9 +235,9 @@ export function ProductReviews({
           ) : (
             <div className="mt-6 space-y-4">
               {filteredReviews.map((rev) => (
-                <article key={rev.id} className="border border-[#10100E]/10 bg-[#FAF8F5] p-6">
+                <article key={rev.id} className="border border-[#10100E]/10 bg-[#FAF8F5] p-4 sm:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#302018]/75">
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2">
                       <div className="flex items-center gap-0.5" aria-label={`${rev.rating} out of 5 stars`}>
                         {[1, 2, 3, 4, 5].map((star) => (
                           <Star
@@ -270,7 +270,7 @@ export function ProductReviews({
                   </div>
 
                   {rev.title && (
-                    <h3 className="mt-2.5 font-display text-xl text-[#10100E]">{rev.title}</h3>
+                    <h3 className="mt-2.5 font-display text-lg sm:text-xl text-[#10100E]">{rev.title}</h3>
                   )}
                   <p className="mt-2 text-sm leading-relaxed text-[#302018]">{rev.comment}</p>
                   <p className="mt-3 text-xs font-medium text-[#10100E]">
@@ -284,8 +284,8 @@ export function ProductReviews({
         </div>
 
         {/* Right Column: Interactive Star Rating & Feedback Form */}
-        <div className="lg:col-span-5">
-          <div className="border border-[#10100E]/10 bg-[#FAF8F5] p-6 sm:p-8 lg:sticky lg:top-28">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="border border-[#10100E]/10 bg-[#FAF8F5] p-5 sm:p-8 lg:sticky lg:top-28">
             <h3 className="font-display text-2xl text-[#10100E]">Share Your Experience</h3>
             <p className="mt-1 text-xs leading-relaxed text-[#302018]/75">
               Rate {productName} and share how its notes wear across the day.
@@ -300,7 +300,7 @@ export function ProductReviews({
                 <div
                   role="radiogroup"
                   aria-labelledby="star-rating-label"
-                  className="mt-2 flex items-center gap-1.5"
+                  className="mt-2 flex flex-wrap items-center gap-1.5"
                   onMouseLeave={() => setHoverRating(0)}
                 >
                   {[1, 2, 3, 4, 5].map((starValue) => {
@@ -314,7 +314,7 @@ export function ProductReviews({
                         aria-label={`Rate ${starValue} out of 5 stars (${RATING_LABELS[starValue]})`}
                         onClick={() => setRating(starValue)}
                         onMouseEnter={() => setHoverRating(starValue)}
-                        className="flex h-10 w-10 items-center justify-center border border-[#10100E]/15 bg-white transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#10100E] cursor-pointer"
+                        className="flex h-11 w-11 items-center justify-center border border-[#10100E]/15 bg-white transition-transform duration-150 hover:scale-105 focus-visible:outline-2 focus-visible:outline-[#10100E] cursor-pointer"
                       >
                         <Star
                           className={`h-5 w-5 transition-colors ${
@@ -324,7 +324,7 @@ export function ProductReviews({
                       </button>
                     );
                   })}
-                  <span className="ml-2 text-xs font-medium text-[#302018]">
+                  <span className="ml-1 sm:ml-2 text-xs font-medium text-[#302018]">
                     {activeStars}/5 · {RATING_LABELS[activeStars]}
                   </span>
                 </div>
@@ -344,7 +344,7 @@ export function ProductReviews({
                     value={reviewerName}
                     onChange={(e) => setReviewerName(e.target.value)}
                     placeholder="Your Name *"
-                    className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
+                    className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -358,7 +358,7 @@ export function ProductReviews({
                     value={reviewerCity}
                     onChange={(e) => setReviewerCity(e.target.value)}
                     placeholder="City (optional, e.g., Lahore)"
-                    className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
+                    className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -374,7 +374,7 @@ export function ProductReviews({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Review headline (optional)"
-                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
+                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -391,7 +391,7 @@ export function ProductReviews({
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Share your impression of the opening notes, dry-down, and longevity... *"
-                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
+                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -406,14 +406,14 @@ export function ProductReviews({
                   value={orderNumber}
                   onChange={(e) => setOrderNumber(e.target.value)}
                   placeholder="Order # (optional — adds Verified Purchase badge)"
-                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-xs text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
+                  className="w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-xs text-[#10100E] placeholder:text-[#302018]/45 focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] transition-colors hover:bg-[#302018] disabled:opacity-50 cursor-pointer"
+                className="min-h-[48px] w-full bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] transition-colors hover:bg-[#302018] disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? 'Submitting Review...' : 'Submit Review'}
               </button>

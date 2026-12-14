@@ -28,9 +28,9 @@ export function CartDrawer() {
         onClick={() => setCartOpen(false)}
       />
 
-      <aside className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#FAF8F5] text-[#10100E] shadow-2xl">
+      <aside className="relative z-10 flex h-full w-full max-w-full sm:max-w-md flex-col bg-[#FAF8F5] text-[#10100E] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#10100E]/10 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-[#10100E]/10 px-4 py-4 sm:px-6 sm:py-5">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="h-4 w-4 text-[#C6A46A]" />
             <h2 className="font-display text-2xl font-medium">Your Bag ({cart.item_count})</h2>
@@ -39,7 +39,7 @@ export function CartDrawer() {
             type="button"
             onClick={() => setCartOpen(false)}
             aria-label="Close shopping bag"
-            className="flex h-10 w-10 items-center justify-center text-[#302018] hover:text-[#10100E] cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center text-[#302018] hover:text-[#10100E] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -47,7 +47,7 @@ export function CartDrawer() {
 
         {/* Free shipping indicator */}
         {cart.items.length > 0 && (
-          <div className="border-b border-[#10100E]/10 bg-[#F3E9DE] px-6 py-3 text-xs text-[#302018]">
+          <div className="border-b border-[#10100E]/10 bg-[#F3E9DE] px-4 py-3 sm:px-6 text-xs text-[#302018]">
             {remainingForFree === 0 ? (
               <span>Your order qualifies for complimentary nationwide delivery.</span>
             ) : (
@@ -59,7 +59,7 @@ export function CartDrawer() {
         )}
 
         {/* Items */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           {cart.items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <ShoppingBag className="h-10 w-10 text-[#CDBBA9]" />
@@ -70,7 +70,7 @@ export function CartDrawer() {
               <Link
                 to="/shop"
                 onClick={() => setCartOpen(false)}
-                className="mt-6 bg-[#10100E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018]"
+                className="mt-6 inline-flex min-h-[44px] items-center bg-[#10100E] px-6 py-3 text-xs uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018]"
               >
                 Explore Collection
               </Link>
@@ -78,7 +78,7 @@ export function CartDrawer() {
           ) : (
             <ul className="divide-y divide-[#10100E]/10">
               {cart.items.map((item) => (
-                <li key={item.product_id} className="flex gap-4 py-5 first:pt-0">
+                <li key={item.product_id} className="flex gap-3.5 sm:gap-4 py-4 sm:py-5 first:pt-0">
                   <Link
                     to={`/products/${item.slug}`}
                     onClick={() => setCartOpen(false)}
@@ -93,13 +93,13 @@ export function CartDrawer() {
                       />
                     )}
                   </Link>
-                  <div className="flex flex-1 flex-col justify-between">
+                  <div className="flex min-w-0 flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-2">
-                      <div>
+                      <div className="min-w-0">
                         <Link
                           to={`/products/${item.slug}`}
                           onClick={() => setCartOpen(false)}
-                          className="font-display text-lg font-medium text-[#10100E] hover:underline"
+                          className="block truncate font-display text-lg font-medium text-[#10100E] hover:underline"
                         >
                           {item.name}
                         </Link>
@@ -111,19 +111,19 @@ export function CartDrawer() {
                         type="button"
                         onClick={() => removeFromCart(item.product_id)}
                         aria-label={`Remove ${item.name}`}
-                        className="p-1 text-[#302018]/60 hover:text-red-700 cursor-pointer"
+                        className="flex h-10 w-10 -mr-2 -mt-1 items-center justify-center text-[#302018]/60 hover:text-red-700 cursor-pointer shrink-0"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
 
-                    <div className="mt-3 flex items-center justify-between">
+                    <div className="mt-3 flex items-center justify-between gap-2">
                       <div className="inline-flex items-center border border-[#10100E]/20">
                         <button
                           type="button"
                           onClick={() => updateCartQty(item.product_id, item.quantity - 1)}
                           aria-label="Decrease quantity"
-                          className="flex h-8 w-8 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
+                          className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
                         >
                           <Minus className="h-3 w-3" />
                         </button>
@@ -132,14 +132,21 @@ export function CartDrawer() {
                           type="button"
                           onClick={() => updateCartQty(item.product_id, item.quantity + 1)}
                           aria-label="Increase quantity"
-                          className="flex h-8 w-8 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
+                          className="flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
                         >
                           <Plus className="h-3 w-3" />
                         </button>
                       </div>
-                      <span className="tabular-nums text-sm font-semibold">
-                        {formatPKR(item.price_pkr * item.quantity)}
-                      </span>
+                      <div className="text-right tabular-nums">
+                        {typeof item.compare_at_price_pkr === 'number' && item.compare_at_price_pkr > item.price_pkr && (
+                          <span className="block text-[11px] text-[#8D8984] line-through">
+                            {formatPKR(item.compare_at_price_pkr * item.quantity)}
+                          </span>
+                        )}
+                        <span className="text-sm font-semibold">
+                          {formatPKR(item.price_pkr * item.quantity)}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </li>
@@ -150,18 +157,18 @@ export function CartDrawer() {
 
         {/* Footer Totals & Checkout */}
         {cart.items.length > 0 && (
-          <div className="border-t border-[#10100E]/10 bg-[#F3E9DE]/60 px-6 py-5">
+          <div className="border-t border-[#10100E]/10 bg-[#F3E9DE]/60 px-4 py-4 sm:px-6 sm:py-5">
             <form onSubmit={handleApplyCode} className="mb-4 flex gap-2">
               <input
                 type="text"
                 value={codeInput}
                 onChange={(e) => setCodeInput(e.target.value)}
                 placeholder="Discount code"
-                className="flex-1 border border-[#10100E]/20 bg-[#FAF8F5] px-3 py-2 text-xs uppercase tracking-wider focus:border-[#10100E] focus:outline-none"
+                className="min-w-0 flex-1 border border-[#10100E]/20 bg-[#FAF8F5] px-3 py-2 text-base sm:text-xs uppercase tracking-wider focus:border-[#10100E] focus:outline-none"
               />
               <button
                 type="submit"
-                className="border border-[#10100E] px-4 py-2 text-xs uppercase tracking-[0.14em] hover:bg-[#10100E] hover:text-[#FAF8F5] cursor-pointer"
+                className="min-h-[44px] border border-[#10100E] px-4 py-2 text-xs uppercase tracking-[0.14em] hover:bg-[#10100E] hover:text-[#FAF8F5] cursor-pointer shrink-0"
               >
                 Apply
               </button>
@@ -199,7 +206,7 @@ export function CartDrawer() {
                 setCartOpen(false);
                 navigate('/checkout');
               }}
-              className="mt-5 flex w-full items-center justify-center gap-2 bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] transition-colors hover:bg-[#302018] cursor-pointer"
+              className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] transition-colors hover:bg-[#302018] cursor-pointer"
             >
               Proceed to Checkout
               <ArrowRight className="h-4 w-4 text-[#C6A46A]" />

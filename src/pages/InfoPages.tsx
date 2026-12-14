@@ -27,7 +27,7 @@ export function OurStoryPage() {
       <div className="mt-12 grid gap-8 md:grid-cols-2">
         <div className="aspect-[4/5] overflow-hidden bg-[#E9DFD3]">
           <img
-            src="/assets/aistudio/file_00000000b3dc82118515cb9aed1190b2_cc120cca.png"
+            src="/assets/aistudio/Edit_perfume_product_image_backg__77e0a37b_2K_c5f10233.jpg"
             alt="Al Fajr Scents Silver Coast 50ml Eau de Parfum and gilded calligraphy presentation box"
             referrerPolicy="no-referrer"
             className="h-full w-full object-cover"
@@ -130,7 +130,7 @@ export function ContactPage() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 border border-[#10100E]/10 bg-[#FAF8F5] p-6 sm:p-8 md:col-span-7">
+        <form onSubmit={handleSubmit} className="space-y-4 border border-[#10100E]/10 bg-[#FAF8F5] p-5 sm:p-8 md:col-span-7">
           <div className="grid gap-4 sm:grid-cols-2">
             <input
               type="text"
@@ -138,7 +138,7 @@ export function ContactPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Full Name *"
-              className="border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+              className="border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
             />
             <input
               type="email"
@@ -146,7 +146,7 @@ export function ContactPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email Address *"
-              className="border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+              className="border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
             />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
@@ -155,7 +155,7 @@ export function ContactPage() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="Phone Number (Optional)"
-              className="border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+              className="border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
             />
             <input
               type="text"
@@ -163,7 +163,7 @@ export function ContactPage() {
               value={subject}
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Subject *"
-              className="border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+              className="border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
             />
           </div>
           <textarea
@@ -172,12 +172,12 @@ export function ContactPage() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="How may we assist you? *"
-            className="w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+            className="w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
           />
           <button
             type="submit"
             disabled={submitting}
-            className="w-full bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018] cursor-pointer"
+            className="min-h-[48px] w-full bg-[#10100E] py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#FAF8F5] hover:bg-[#302018] cursor-pointer"
           >
             {submitting ? 'Sending...' : 'Send Inquiry'}
           </button>
@@ -354,7 +354,7 @@ export function WishlistPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 sm:mt-10 grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-3">
           {saved.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}
@@ -399,7 +399,7 @@ export function SearchResultsPage() {
           </Link>
         </div>
       ) : (
-        <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-8 lg:grid-cols-3">
           {results.map((p) => (
             <ProductCard key={p.id} product={p} />
           ))}

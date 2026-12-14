@@ -16,6 +16,7 @@ interface StoreContextValue {
   wishlistIds: number[];
   toggleWishlist: (productId: number) => void;
   addToCart: (productId: number, quantity?: number, openDrawer?: boolean) => Promise<boolean>;
+  addBundleToCart: (productIds: number[], bundleLabel?: string, openDrawer?: boolean) => Promise<boolean>;
   updateCartQty: (productId: number, quantity: number) => Promise<void>;
   removeFromCart: (productId: number) => Promise<void>;
   applyDiscountCode: (code: string) => Promise<{ ok: boolean; message: string }>;
@@ -134,6 +135,37 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const addBundleToCart = useCallback(
+    async (productIds: number[], bundleLabel?: string, openDrawer = true): Promise<boolean> => {
+      let latestCart: CartState | null = null;
+      let addedCount = 0;
+
+      for (const productId of productIds) {
+        const res = await fetch('/api/cart/items', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ productId, quantity: 1 }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          if (latestCart) setCart(latestCart);
+          showToast(data.error || 'One of the bundle scents is currently out of stock');
+          return false;
+        }
+        latestCart = data;
+        addedCount += 1;
+      }
+
+      if (latestCart) setCart(latestCart);
+      if (addedCount > 0) {
+        if (openDrawer) setCartOpen(true);
+        else showToast(bundleLabel ? `${bundleLabel} added to bag` : 'Bundle added to shopping bag');
+      }
+      return addedCount === productIds.length;
+    },
+    [showToast]
+  );
+
   const updateCartQty = useCallback(
     async (productId: number, quantity: number) => {
       const res = await fetch(`/api/cart/items/${productId}`, {
@@ -189,6 +221,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         wishlistIds,
         toggleWishlist,
         addToCart,
+        addBundleToCart,
         updateCartQty,
         removeFromCart,
         applyDiscountCode,

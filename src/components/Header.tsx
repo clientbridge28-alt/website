@@ -17,7 +17,7 @@ export function Header() {
 
   const announcement =
     settings.announcement_text ||
-    'Free Delivery Across Pakistan on Orders Above PKR 12,000 · Cash on Delivery & Bank Transfer';
+    'Flat 50% Off Storewide · Starting at Rs. 2,500 · Free Shipping Above PKR 12,000';
 
   useEffect(() => {
     setMegaOpen(false);
@@ -48,6 +48,7 @@ export function Header() {
     { label: 'Men', to: '/shop?gender=men' },
     { label: 'Women', to: '/shop?gender=women' },
     { label: 'Unisex', to: '/shop?gender=unisex' },
+    { label: 'Bundles', to: '/shop?gender=bundles' },
     { label: 'Scent Finder', to: '/discover' },
     { label: 'Our Story', to: '/our-story' },
     { label: 'Track Order', to: '/track-order' },
@@ -57,13 +58,13 @@ export function Header() {
     <div className="sticky top-0 z-40" ref={megaRef}>
       {/* Slim Warm Gold Announcement Bar */}
       {!bannerDismissed && (
-        <div className="relative flex h-[32px] items-center justify-center bg-[#C99C33] px-10 text-center text-[12px] font-medium tracking-wide text-[#10100E]">
+        <div className="relative flex h-[28px] sm:h-[32px] items-center justify-center bg-[#C99C33] px-9 sm:px-10 text-center text-[11px] sm:text-[12px] font-medium tracking-wide text-[#10100E]">
           <span className="truncate">{announcement}</span>
           <button
             type="button"
             onClick={() => setBannerDismissed(true)}
             aria-label="Dismiss announcement"
-            className="absolute right-3 flex h-6 w-6 items-center justify-center text-[#10100E]/75 hover:text-[#10100E] cursor-pointer"
+            className="absolute right-1.5 sm:right-3 flex h-7 w-7 items-center justify-center text-[#10100E]/75 hover:text-[#10100E] cursor-pointer"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -72,24 +73,24 @@ export function Header() {
 
       {/* Main Obsidian Black Header */}
       <header className="border-b border-white/10 bg-[#0B0B0B] text-white">
-        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[56px] sm:h-[64px] max-w-7xl items-center justify-between gap-2 sm:gap-4 lg:gap-8 px-3 sm:px-6 lg:px-8">
           {/* Zone 1: Brand Wordmark */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="flex h-10 w-10 items-center justify-center text-white lg:hidden cursor-pointer"
+              className="flex h-11 w-11 -ml-1.5 items-center justify-center text-white lg:hidden cursor-pointer shrink-0"
             >
               <Menu className="h-5 w-5" />
             </button>
             <Link
               to="/"
-              className="flex items-center gap-2.5 text-white whitespace-nowrap shrink-0"
+              className="flex items-center gap-2 sm:gap-2.5 text-white whitespace-nowrap shrink-0"
             >
-              <BrandMonogram className="h-7 w-7 text-[#C6A46A]" />
+              <BrandMonogram className="h-6 w-6 sm:h-7 sm:w-7 text-[#C6A46A] shrink-0" />
               <div className="flex flex-col leading-none">
-                <span className="font-display text-xl font-semibold tracking-[0.16em] uppercase text-white sm:text-[22px]">
+                <span className="font-display text-[15px] font-semibold tracking-[0.11em] uppercase text-white sm:text-xl sm:tracking-[0.16em] lg:text-[22px]">
                   Al Fajr Scents
                 </span>
               </div>
@@ -98,7 +99,7 @@ export function Header() {
 
           {/* Zone 2: Single-line navigation links + interactive Shop megamenu */}
           <nav
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
             aria-label="Primary Navigation"
           >
             <div
@@ -159,6 +160,15 @@ export function Header() {
                             className="font-medium text-[#10100E] hover:text-[#8A6826] transition-colors"
                           >
                             Unisex Reserve
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
+                            to="/shop?gender=bundles"
+                            onClick={() => setMegaOpen(false)}
+                            className="font-semibold text-[#8A6826] hover:text-[#10100E] transition-colors"
+                          >
+                            Perfume Bundles (3 × 50ml)
                           </Link>
                         </li>
                         <li className="pt-2 border-t border-[#10100E]/10 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8A6826]">
@@ -309,23 +319,23 @@ export function Header() {
           </nav>
 
           {/* Zone 3: Search, Wishlist, Shopping Bag */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-0.5 sm:gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => setSearchOpen((v) => !v)}
               aria-label="Search fragrances"
-              className="flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#C6A46A] cursor-pointer"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#C6A46A] cursor-pointer"
             >
               <Search className="h-[18px] w-[18px]" />
             </button>
             <Link
               to="/wishlist"
               aria-label="Wishlist"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#C6A46A]"
+              className="relative flex h-11 w-11 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/10 hover:text-[#C6A46A]"
             >
               <Heart className="h-[18px] w-[18px]" />
               {wishlistIds.length > 0 && (
-                <span className="tabular-nums absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C6A46A] px-1 text-[10px] font-bold text-[#10100E]">
+                <span className="tabular-nums absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#C6A46A] px-1 text-[10px] font-bold text-[#10100E]">
                   {wishlistIds.length}
                 </span>
               )}
@@ -334,7 +344,7 @@ export function Header() {
               type="button"
               onClick={() => setCartOpen(true)}
               aria-label={`Open shopping bag with ${cart.item_count} items`}
-              className="relative inline-flex h-10 items-center gap-2 rounded-full bg-white/10 px-3.5 text-xs font-medium tracking-wide text-white transition-colors hover:bg-[#C6A46A] hover:text-[#10100E] cursor-pointer whitespace-nowrap shrink-0"
+              className="relative inline-flex h-11 min-w-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-white/10 px-3 sm:px-3.5 text-xs font-medium tracking-wide text-white transition-colors hover:bg-[#C6A46A] hover:text-[#10100E] cursor-pointer whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="h-4 w-4" />
               <span className="tabular-nums hidden sm:inline">Bag ({cart.item_count})</span>
@@ -346,19 +356,19 @@ export function Header() {
         {/* Expandable Search Bar */}
         {searchOpen && (
           <div className="border-t border-white/10 bg-[#141412] px-4 py-3 sm:px-6 lg:px-8">
-            <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-2xl items-center gap-3">
+            <form onSubmit={handleSearchSubmit} className="mx-auto flex max-w-2xl items-center gap-2 sm:gap-3">
               <Search className="h-4 w-4 text-[#C6A46A] shrink-0" />
               <input
                 type="search"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by fragrance name, note, or mood (e.g., Blu Mare, Oud, Amber)..."
-                className="w-full bg-transparent py-1.5 text-sm text-white placeholder:text-white/45 focus:outline-none"
+                placeholder="Search fragrance, note, or mood..."
+                className="min-w-0 flex-1 bg-transparent py-1.5 text-base sm:text-sm text-white placeholder:text-white/45 focus:outline-none"
               />
               <button
                 type="submit"
-                className="rounded-md bg-[#C6A46A] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#10100E] hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
+                className="min-h-[40px] rounded-md bg-[#C6A46A] px-3.5 sm:px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#10100E] hover:bg-white cursor-pointer whitespace-nowrap shrink-0"
               >
                 Search
               </button>
@@ -366,7 +376,7 @@ export function Header() {
                 type="button"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
-                className="p-2 text-white/60 hover:text-white cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center text-white/60 hover:text-white cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>

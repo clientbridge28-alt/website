@@ -17,11 +17,18 @@
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     background-color: #FFFFFF;
     color: #10100E;
+    -webkit-text-size-adjust: 100%;
   }
 
   h1, h2, h3, .font-display {

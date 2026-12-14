@@ -119,7 +119,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
       <SEOHead
         title="Guest Checkout | Al Fajr Scents"
         description="Fast guest checkout for Al Fajr Scents orders across Pakistan. Cash on Delivery and Direct Bank Transfer supported."
@@ -127,17 +127,17 @@ export function CheckoutPage() {
         noIndex
       />
 
-      <div className="border-b border-[#10100E]/10 pb-6">
+      <div className="border-b border-[#10100E]/10 pb-5 sm:pb-6">
         <p className="text-xs uppercase tracking-[0.2em] text-[#302018]/70">Guest Checkout · No Account Required</p>
-        <h1 className="mt-2 font-display text-4xl font-normal text-[#10100E]">Complete Your Order</h1>
+        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-normal text-[#10100E]">Complete Your Order</h1>
       </div>
 
-      <form onSubmit={handlePlaceOrder} className="mt-10 grid gap-12 lg:grid-cols-12">
+      <form onSubmit={handlePlaceOrder} className="mt-8 sm:mt-10 grid gap-8 sm:gap-12 lg:grid-cols-12">
         {/* Left: Delivery & Payment Details */}
-        <div className="space-y-8 lg:col-span-7">
-          <section className="border border-[#10100E]/10 bg-[#FAF8F5] p-6 sm:p-8">
+        <div className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-7">
+          <section className="border border-[#10100E]/10 bg-[#FAF8F5] p-4 sm:p-8">
             <h2 className="font-display text-2xl text-[#10100E]">1. Delivery Information (Pakistan)</h2>
-            <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <div className="mt-5 sm:mt-6 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label className="block text-xs uppercase tracking-[0.14em] text-[#302018]">Full Name *</label>
                 <input
@@ -146,7 +146,7 @@ export function CheckoutPage() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Muhammad Ahmed"
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -158,7 +158,7 @@ export function CheckoutPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="03XX-XXXXXXX"
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -169,7 +169,7 @@ export function CheckoutPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -178,7 +178,7 @@ export function CheckoutPage() {
                 <select
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 >
                   {PAKISTAN_CITIES.map((c) => (
                     <option key={c} value={c}>{c}</option>
@@ -196,7 +196,7 @@ export function CheckoutPage() {
                     value={customCity}
                     onChange={(e) => setCustomCity(e.target.value)}
                     placeholder="Enter your city"
-                    className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                    className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                   />
                 </div>
               )}
@@ -209,7 +209,7 @@ export function CheckoutPage() {
                   value={deliveryAddress}
                   onChange={(e) => setDeliveryAddress(e.target.value)}
                   placeholder="House / Flat #, Street, Sector or Phase, Nearest Landmark"
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 />
               </div>
 
@@ -220,13 +220,13 @@ export function CheckoutPage() {
                   value={orderNotes}
                   onChange={(e) => setOrderNotes(e.target.value)}
                   placeholder="Preferred delivery hours or gift message"
-                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-sm focus:border-[#10100E] focus:outline-none"
+                  className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-4 py-3 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
                 />
               </div>
             </div>
           </section>
 
-          <section className="border border-[#10100E]/10 bg-[#FAF8F5] p-6 sm:p-8">
+          <section className="border border-[#10100E]/10 bg-[#FAF8F5] p-4 sm:p-8">
             <h2 className="font-display text-2xl text-[#10100E]">2. Payment Method</h2>
             <div className="mt-5 space-y-3">
               {enabledMethods.map((method) => (
@@ -269,7 +269,7 @@ export function CheckoutPage() {
                     value={transactionRef}
                     onChange={(e) => setTransactionRef(e.target.value)}
                     placeholder="Enter Bank / Raast Reference ID"
-                    className="mt-1 w-full border border-[#10100E]/20 bg-white px-3 py-2 text-xs"
+                    className="mt-1 w-full border border-[#10100E]/20 bg-white px-3 py-2 text-base sm:text-xs"
                   />
                 </div>
               </div>
@@ -287,8 +287,8 @@ export function CheckoutPage() {
         </div>
 
         {/* Right: Authoritative Order Summary */}
-        <div className="lg:col-span-5">
-          <div className="sticky top-28 border border-[#10100E]/15 bg-[#FAF8F5] p-6 sm:p-8">
+        <div className="min-w-0 lg:col-span-5">
+          <div className="lg:sticky lg:top-28 border border-[#10100E]/15 bg-[#FAF8F5] p-4 sm:p-8">
             <h2 className="font-display text-2xl text-[#10100E]">Order Summary</h2>
 
             <ul className="mt-6 divide-y divide-[#10100E]/10">
@@ -312,9 +312,16 @@ export function CheckoutPage() {
                       </p>
                     </div>
                   </div>
-                  <span className="tabular-nums font-medium text-[#10100E]">
-                    {formatPKR(item.price_pkr * item.quantity)}
-                  </span>
+                  <div className="text-right tabular-nums shrink-0">
+                    {typeof item.compare_at_price_pkr === 'number' && item.compare_at_price_pkr > item.price_pkr && (
+                      <span className="block text-[11px] text-[#8D8984] line-through">
+                        {formatPKR(item.compare_at_price_pkr * item.quantity)}
+                      </span>
+                    )}
+                    <span className="font-medium text-[#10100E]">
+                      {formatPKR(item.price_pkr * item.quantity)}
+                    </span>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -351,7 +358,7 @@ export function CheckoutPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-6 flex w-full items-center justify-center gap-2 bg-[#10100E] py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#302018] disabled:opacity-50 cursor-pointer"
+              className="mt-6 flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#10100E] py-4 text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF8F5] transition-colors hover:bg-[#302018] disabled:opacity-50 cursor-pointer"
             >
               <Lock className="h-3.5 w-3.5 text-[#C6A46A]" />
               {submitting ? 'Confirming Order...' : 'Place Order'}

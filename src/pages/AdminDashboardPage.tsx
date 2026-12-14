@@ -429,7 +429,8 @@ export function AdminDashboardPage() {
                   subtitle: '',
                   concentration: 'Eau de Parfum',
                   size_ml: 50,
-                  price_pkr: 6500,
+                  price_pkr: 2500,
+                  compare_at_price_pkr: 5000,
                   stock_quantity: 10,
                   fragrance_family: 'Woody Amber',
                   scent_profile: '',
@@ -483,7 +484,14 @@ export function AdminDashboardPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-3.5 tabular-nums font-medium">{formatPKR(p.price_pkr)}</td>
+                    <td className="p-3.5 tabular-nums font-medium">
+                      <span>{formatPKR(p.price_pkr)}</span>
+                      {typeof p.compare_at_price_pkr === 'number' && p.compare_at_price_pkr > p.price_pkr && (
+                        <span className="ml-2 text-xs font-normal text-[#302018]/60 line-through">
+                          {formatPKR(p.compare_at_price_pkr)}
+                        </span>
+                      )}
+                    </td>
                     <td className="p-3.5 tabular-nums">{p.stock_quantity}</td>
                     <td className="p-3.5 text-xs">
                       {p.is_verified_data ? (
@@ -550,12 +558,27 @@ export function AdminDashboardPage() {
                 />
               </div>
               <div>
-                <label className="text-xs uppercase text-[#302018]">Price (PKR) *</label>
+                <label className="text-xs uppercase text-[#302018]">Sale Price (PKR) *</label>
                 <input
                   type="number"
                   required
                   value={editingProduct.price_pkr ?? 0}
                   onChange={(e) => setEditingProduct({ ...editingProduct, price_pkr: Number(e.target.value) })}
+                  className="mt-1 w-full border border-[#10100E]/20 bg-white px-3 py-2 tabular-nums"
+                />
+              </div>
+              <div>
+                <label className="text-xs uppercase text-[#302018]">Original / Compare-At Price (PKR)</label>
+                <input
+                  type="number"
+                  value={editingProduct.compare_at_price_pkr ?? ''}
+                  onChange={(e) =>
+                    setEditingProduct({
+                      ...editingProduct,
+                      compare_at_price_pkr: e.target.value === '' ? null : Number(e.target.value),
+                    })
+                  }
+                  placeholder="Optional (e.g., 5000)"
                   className="mt-1 w-full border border-[#10100E]/20 bg-white px-3 py-2 tabular-nums"
                 />
               </div>

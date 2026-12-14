@@ -38,7 +38,7 @@ export function TrackOrderPage() {
   const activeIdx = order ? STATUS_STEPS.indexOf(order.order_status) : -1;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <SEOHead
         title="Track Your Perfume Order in Pakistan | Al Fajr Scents"
         description="Verify and track your Al Fajr Scents perfume order status across Pakistan using your order number and phone verification."
@@ -46,15 +46,15 @@ export function TrackOrderPage() {
         canonicalPath="/track-order"
       />
 
-      <div className="border-b border-[#10100E]/10 pb-8">
+      <div className="border-b border-[#10100E]/10 pb-6 sm:pb-8">
         <p className="text-xs uppercase tracking-[0.2em] text-[#302018]/70">Client Concierge</p>
-        <h1 className="mt-2 font-display text-4xl font-normal text-[#10100E]">Track Your Order</h1>
+        <h1 className="mt-2 font-display text-3xl sm:text-4xl font-normal text-[#10100E]">Track Your Order</h1>
         <p className="mt-2 text-sm text-[#302018]/80">
           Enter your Al Fajr Scents order number and the phone number (or last 4 digits) used at checkout.
         </p>
       </div>
 
-      <form onSubmit={handleTrack} className="mt-8 grid gap-4 border border-[#10100E]/10 bg-[#FAF8F5] p-6 sm:grid-cols-12">
+      <form onSubmit={handleTrack} className="mt-6 sm:mt-8 grid gap-4 border border-[#10100E]/10 bg-[#FAF8F5] p-4 sm:p-6 sm:grid-cols-12">
         <div className="sm:col-span-5">
           <label className="block text-xs uppercase tracking-wider text-[#302018]">Order Number</label>
           <input
@@ -63,7 +63,7 @@ export function TrackOrderPage() {
             value={orderNumber}
             onChange={(e) => setOrderNumber(e.target.value)}
             placeholder="AF-123456-ABCD"
-            className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm uppercase focus:border-[#10100E] focus:outline-none"
+            className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm uppercase focus:border-[#10100E] focus:outline-none"
           />
         </div>
         <div className="sm:col-span-4">
@@ -74,14 +74,14 @@ export function TrackOrderPage() {
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="03XX-XXXXXXX"
-            className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-sm focus:border-[#10100E] focus:outline-none"
+            className="mt-1.5 w-full border border-[#10100E]/20 bg-white px-3.5 py-2.5 text-base sm:text-sm focus:border-[#10100E] focus:outline-none"
           />
         </div>
         <div className="flex items-end sm:col-span-3">
           <button
             type="submit"
             disabled={loading}
-            className="flex h-[42px] w-full items-center justify-center gap-2 bg-[#10100E] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5] hover:bg-[#302018] cursor-pointer"
+            className="flex min-h-[44px] h-[44px] w-full items-center justify-center gap-2 bg-[#10100E] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5] hover:bg-[#302018] cursor-pointer"
           >
             <PackageSearch className="h-4 w-4 text-[#C6A46A]" />
             {loading ? 'Checking...' : 'Track'}
@@ -94,7 +94,7 @@ export function TrackOrderPage() {
       )}
 
       {order && (
-        <div className="mt-8 border border-[#10100E]/15 bg-[#FAF8F5] p-6 sm:p-8">
+        <div className="mt-6 sm:mt-8 border border-[#10100E]/15 bg-[#FAF8F5] p-4 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#10100E]/10 pb-5">
             <div>
               <p className="text-xs uppercase tracking-wider text-[#302018]/70">Order {order.order_number}</p>
@@ -102,7 +102,7 @@ export function TrackOrderPage() {
                 Status: {order.order_status.toUpperCase()}
               </h2>
             </div>
-            <div className="text-right text-xs text-[#302018]">
+            <div className="sm:text-right text-xs text-[#302018]">
               <p>Payment: <strong className="uppercase">{order.payment_status.replace('_', ' ')}</strong></p>
               <p className="mt-0.5 tabular-nums">Ref: {order.tracking_reference}</p>
             </div>
@@ -113,15 +113,15 @@ export function TrackOrderPage() {
               This order has been cancelled. Please contact our concierge if you need assistance.
             </div>
           ) : (
-            <div className="mt-6 grid grid-cols-5 gap-2">
+            <div className="mt-6 grid grid-cols-5 gap-1 sm:gap-2">
               {STATUS_STEPS.map((step, i) => {
                 const done = i <= activeIdx;
                 return (
-                  <div key={step} className="text-center">
+                  <div key={step} className="min-w-0 text-center">
                     <div
                       className={`h-1.5 w-full ${done ? 'bg-[#10100E]' : 'bg-[#CDBBA9]/40'}`}
                     />
-                    <p className={`mt-2 text-[11px] uppercase tracking-wider ${done ? 'font-semibold text-[#10100E]' : 'text-[#302018]/50'}`}>
+                    <p className={`mt-2 truncate text-[9px] sm:text-[11px] uppercase tracking-normal sm:tracking-wider ${done ? 'font-semibold text-[#10100E]' : 'text-[#302018]/50'}`}>
                       {step}
                     </p>
                   </div>

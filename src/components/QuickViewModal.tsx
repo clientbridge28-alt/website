@@ -24,7 +24,7 @@ export function QuickViewModal() {
         }}
       />
 
-      <div className="relative z-10 grid w-full max-w-3xl overflow-hidden bg-[#FAF8F5] text-[#10100E] shadow-2xl md:grid-cols-2">
+      <div className="relative z-10 grid max-h-[90vh] w-full max-w-3xl overflow-y-auto bg-[#FAF8F5] text-[#10100E] shadow-2xl md:grid-cols-2">
         <button
           type="button"
           onClick={() => {
@@ -32,12 +32,12 @@ export function QuickViewModal() {
             setQuickViewProduct(null);
           }}
           aria-label="Close quick view"
-          className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center bg-[#FAF8F5]/90 text-[#10100E] hover:bg-[#10100E] hover:text-[#FAF8F5] cursor-pointer"
+          className="absolute right-3 top-3 z-20 flex h-11 w-11 items-center justify-center bg-[#FAF8F5]/90 text-[#10100E] hover:bg-[#10100E] hover:text-[#FAF8F5] cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="aspect-[4/5] bg-[#E9DFD3]">
+        <div className="aspect-[4/3] sm:aspect-[4/5] bg-[#E9DFD3]">
           {img && (
             <img
               src={img.image_url}
@@ -48,16 +48,28 @@ export function QuickViewModal() {
           )}
         </div>
 
-        <div className="flex flex-col justify-between p-6 sm:p-8">
+        <div className="flex flex-col justify-between p-5 sm:p-8">
           <div>
             <p className="text-xs uppercase tracking-[0.16em] text-[#302018]/70">
               {p.fragrance_family} · {p.concentration} · {p.size_ml}ml
             </p>
-            <h2 className="mt-2 font-display text-3xl font-medium text-[#10100E]">{p.name}</h2>
-            <p className="mt-2 tabular-nums text-lg font-semibold text-[#10100E]">{formatPKR(p.price_pkr)}</p>
-            <p className="mt-4 text-sm leading-relaxed text-[#302018]/85">{p.description}</p>
+            <h2 className="mt-2 font-display text-2xl sm:text-3xl font-medium text-[#10100E]">{p.name}</h2>
+            <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
+              <span className="tabular-nums text-xl font-semibold text-[#10100E]">{formatPKR(p.price_pkr)}</span>
+              {typeof p.compare_at_price_pkr === 'number' && p.compare_at_price_pkr > p.price_pkr && (
+                <>
+                  <span className="tabular-nums text-sm text-[#8D8984] line-through">
+                    {formatPKR(p.compare_at_price_pkr)}
+                  </span>
+                  <span className="rounded-md bg-[#8A6826] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-white">
+                    {Math.round(((p.compare_at_price_pkr - p.price_pkr) / p.compare_at_price_pkr) * 100)}% OFF
+                  </span>
+                </>
+              )}
+            </div>
+            <p className="mt-3 sm:mt-4 text-sm leading-relaxed text-[#302018]/85">{p.description}</p>
 
-            <div className="mt-5 space-y-2 border-t border-[#10100E]/10 pt-4 text-xs text-[#302018]">
+            <div className="mt-4 sm:mt-5 space-y-2 border-t border-[#10100E]/10 pt-4 text-xs text-[#302018]">
               <p><strong className="uppercase tracking-wider text-[#10100E]">Top:</strong> {p.top_notes}</p>
               <p><strong className="uppercase tracking-wider text-[#10100E]">Heart:</strong> {p.heart_notes}</p>
               <p><strong className="uppercase tracking-wider text-[#10100E]">Base:</strong> {p.base_notes}</p>
@@ -70,7 +82,7 @@ export function QuickViewModal() {
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  className="flex h-11 w-10 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -78,7 +90,7 @@ export function QuickViewModal() {
                 <button
                   type="button"
                   onClick={() => setQty((q) => Math.min(p.stock_quantity || 1, q + 1))}
-                  className="flex h-11 w-10 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
+                  className="flex h-11 w-11 items-center justify-center hover:bg-[#F3E9DE] cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
@@ -93,7 +105,7 @@ export function QuickViewModal() {
                     setQuickViewProduct(null);
                   }
                 }}
-                className="flex flex-1 h-11 items-center justify-center gap-2 bg-[#10100E] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5] hover:bg-[#302018] disabled:opacity-40 cursor-pointer"
+                className="flex flex-1 min-h-[44px] h-11 items-center justify-center gap-2 bg-[#10100E] px-4 text-xs font-semibold uppercase tracking-[0.14em] text-[#FAF8F5] hover:bg-[#302018] disabled:opacity-40 cursor-pointer"
               >
                 <ShoppingBag className="h-3.5 w-3.5 text-[#C6A46A]" />
                 {outOfStock ? 'Out of Stock' : 'Add to Bag'}
